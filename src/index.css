@@ -69,3 +69,8 @@
 .profile-loading{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:9px;background:#f7f7f5;color:#68765f;font-size:11px}
 .profile-loading svg{animation:auth-spin 1s linear infinite}
 @media(max-width:600px){.profile-page{padding:20px 12px 35px}.profile-card{padding:20px 15px}.profile-form-grid{grid-template-columns:1fr}.profile-span{grid-column:auto}.profile-heading h1{font-size:25px}.profile-visibility{align-items:flex-start;flex-direction:column}.profile-visibility select{width:100%}.profile-actions{align-items:stretch;flex-direction:column}.profile-actions button{justify-content:center}.profile-step{font-size:8px}}
+
+
+.profile-top-actions{display:flex;align-items:center;gap:18px}
+.profile-signout{border:1px solid #e3e6df;background:#fff;color:#6d7468;border-radius:7px;padding:8px 12px;font:600 10px 'DM Sans',sans-serif}
+.profile-signout:hover{background:#f2f4ef;color:#344633}
