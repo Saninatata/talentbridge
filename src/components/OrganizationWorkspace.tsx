@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Building2, Plus, Save, Send, Pencil, X, ExternalLink } from 'lucide-react'
+import { Building2, Plus, Save, Send, Pencil, X, ExternalLink, ShieldCheck } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
-type Organization = { id: string; name: string; website_url: string | null; description: string | null }
+type Organization = { id: string; name: string; website_url: string | null; description: string | null; verification_status: string }
+type VerificationRequest = { id: string; organization_id: string; status: 'pending' | 'approved' | 'rejected'; created_at: string; reviewer_notes: string | null }
 type Listing = {
   id: string; organization_id: string | null; title: string; description: string;
   opportunity_type: string; location: string | null; is_remote: boolean;
@@ -39,17 +40,27 @@ export default function OrganizationWorkspace({ userId }: { userId: string }) {
   const [orgDescription, setOrgDescription] = useState('')
   const [editingId, setEditingId] = useState<string | null>(null)
   const [form, setForm] = useState(emptyListing)
+  const [verificationRequests, setVerificationRequests] = useState<VerificationRequest[]>([])
+  const [verificationOrgId, setVerificationOrgId] = useState<string | null>(null)
+  const [verificationWebsite, setVerificationWebsite] = useState('')
+  const [verificationRegistry, setVerificationRegistry] = useState('')
+  const [verificationEmail, setVerificationEmail] = useState('')
+  const [verificationRole, setVerificationRole] = useState('')
+  const [verificationExplanation, setVerificationExplanation] = useState('')
 
   async function loadWorkspace() {
     if (!supabase) { setError('Database is not configured.'); setLoading(false); return }
     const [orgResult, listingResult] = await Promise.all([
-      supabase.from('organizations').select('id,name,website_url,description').eq('owner_id', userId).order('created_at', { ascending: false }),
+      supabase.from('organizations').select('id,name,website_url,description,verification_status').eq('owner_id', userId).order('created_at', { ascending: false }),
       supabase.from('opportunities').select('id,organization_id,title,description,opportunity_type,location,is_remote,eligibility_notes,required_education,minimum_experience,application_url,deadline,status').eq('created_by', userId).order('created_at', { ascending: false })
     ])
     if (orgResult.error) setError(orgResult.error.message)
     else setOrganizations(orgResult.data ?? [])
     if (listingResult.error) setError(listingResult.error.message)
     else setListings((listingResult.data ?? []) as Listing[])
+    const requestResult = await supabase.from('organization_verification_requests').select('id,organization_id,status,created_at,reviewer_notes').eq('requester_id', userId).order('created_at', { ascending: false })
+    if (requestResult.error) setError(requestResult.error.message)
+    else setVerificationRequests((requestResult.data ?? []) as VerificationRequest[])
     setLoading(false)
   }
 
@@ -63,7 +74,7 @@ export default function OrganizationWorkspace({ userId }: { userId: string }) {
     if (orgWebsite.trim() && !website) { setError('Enter a valid website URL beginning with https:// or http://.'); setBusy(false); return }
     const { data, error: saveError } = await supabase.from('organizations').insert({
       owner_id: userId, name: orgName.trim(), website_url: website, description: orgDescription.trim() || null
-    }).select('id,name,website_url,description').single()
+    }).select('id,name,website_url,description,verification_status').single()
     if (saveError) setError(saveError.message)
     else {
       setOrganizations(current => [data, ...current])
@@ -71,6 +82,34 @@ export default function OrganizationWorkspace({ userId }: { userId: string }) {
       setMessage('Organization workspace created. It is not verified by TalentBridge.')
     }
     setBusy(false)
+  }
+
+
+  async function submitVerification(event: FormEvent<HTMLFormElement>, organizationId: string) {
+    event.preventDefault()
+    if (!supabase) return
+    const website = safeUrl(verificationWebsite)
+    const registry = safeUrl(verificationRegistry)
+    if (verificationWebsite.trim() && !website) { setError('Official website must be a valid http:// or https:// URL.'); return }
+    if (verificationRegistry.trim() && !registry) { setError('Public registry link must be a valid http:// or https:// URL.'); return }
+    if (!website && !registry) { setError('Provide an official website or a public business registry link.'); return }
+    setBusy(true); setError(''); setMessage('')
+    const { error: requestError } = await supabase.from('organization_verification_requests').insert({
+      organization_id: organizationId, requester_id: userId, official_website_url: website,
+      public_registry_url: registry, organization_email: verificationEmail.trim() || null,
+      requester_role: verificationRole.trim(), explanation: verificationExplanation.trim(), status: 'pending'
+    })
+    if (requestError) setError(requestError.code === '23505' ? 'A verification request is already pending for this organization.' : requestError.message)
+    else {
+      setMessage('Verification request submitted. TalentBridge must review the evidence before the organization can be marked verified.')
+      setVerificationOrgId(null); setVerificationWebsite(''); setVerificationRegistry(''); setVerificationEmail(''); setVerificationRole(''); setVerificationExplanation('')
+      await loadWorkspace()
+    }
+    setBusy(false)
+  }
+
+  function latestVerification(organizationId: string) {
+    return verificationRequests.find(request => request.organization_id === organizationId)
   }
 
   function startEdit(item: Listing) {
@@ -162,6 +201,30 @@ export default function OrganizationWorkspace({ userId }: { userId: string }) {
       <label className="org-span">Description<textarea rows={3} maxLength={800} value={orgDescription} onChange={e => setOrgDescription(e.target.value)} placeholder="What does this organization do?"/></label>
       <div className="org-span org-form-actions"><button className="primary-button" disabled={busy}><Save size={15}/> {busy ? 'Saving…' : 'Create organization'}</button></div>
     </form></section>}
+
+    <section className="panel org-list-panel">
+      <div className="panel-heading compact"><div><div className="section-kicker">ORGANIZATION STATUS</div><h2>Your organizations</h2><p>Verification is reviewed by TalentBridge, not self-issued.</p></div></div>
+      {organizations.length === 0 ? <div className="empty-state">Create an organization to manage its verification request.</div> : <div className="managed-list">{organizations.map(org => {
+        const request = latestVerification(org.id)
+        const status = org.verification_status === 'verified' ? 'verified' : request?.status || org.verification_status || 'unverified'
+        return <article className="managed-item" key={org.id}>
+          <div className="managed-copy"><strong>{org.name}</strong><span>{org.website_url || 'No website provided'}</span><small className={'managed-status ' + status}>{status === 'approved' ? 'verified' : status}</small>{request?.reviewer_notes && <span>Reviewer note: {request.reviewer_notes}</span>}</div>
+          <div className="managed-actions">
+            {org.verification_status !== 'verified' && request?.status !== 'pending' && <button className="outline-button" onClick={() => { setVerificationOrgId(verificationOrgId === org.id ? null : org.id); setVerificationWebsite(org.website_url || '') }}><ShieldCheck size={14}/> Request verification</button>}
+            {org.verification_status === 'verified' && <span className="org-inline-note">Verified organization</span>}
+          </div>
+          {verificationOrgId === org.id && <form className="org-form verification-form" onSubmit={e => { void submitVerification(e, org.id) }}>
+            <label>Official website<input value={verificationWebsite} onChange={e => setVerificationWebsite(e.target.value)} placeholder="https://company.example"/></label>
+            <label>Public business registry / official listing<input value={verificationRegistry} onChange={e => setVerificationRegistry(e.target.value)} placeholder="https://..."/></label>
+            <label>Organization contact email (optional)<input type="email" value={verificationEmail} onChange={e => setVerificationEmail(e.target.value)} placeholder="name@company.example"/></label>
+            <label>Your role at the organization<input required maxLength={100} value={verificationRole} onChange={e => setVerificationRole(e.target.value)} placeholder="Founder, HR manager, authorized representative"/></label>
+            <label className="org-span">Additional context<textarea required rows={3} maxLength={1200} value={verificationExplanation} onChange={e => setVerificationExplanation(e.target.value)} placeholder="Explain your relationship to the organization and where the public evidence confirms its identity."/></label>
+            <div className="org-span org-inline-note">Only submit public business evidence and a work contact. Do not upload identity documents, passwords, payment details, or confidential records. Submission does not guarantee approval.</div>
+            <div className="org-span org-form-actions"><button className="primary-button" disabled={busy}><ShieldCheck size={14}/> {busy ? 'Submitting…' : 'Submit for review'}</button><button type="button" className="outline-button" onClick={() => setVerificationOrgId(null)}>Cancel</button></div>
+          </form>}
+        </article>
+      })}</div>}
+    </section>
     <section className="panel org-form-panel">
       <div className="panel-heading compact"><div><div className="section-kicker">{editingId ? 'EDIT LISTING' : 'OPPORTUNITY COMPOSER'}</div><h2>{editingId ? 'Update opportunity' : 'Create an opportunity'}</h2><p>Save privately as a draft or publish it to the explorer.</p></div></div>
       {organizations.length === 0 && <div className="org-inline-note">Create an organization first, then select it here before saving or publishing an opportunity.</div>}
