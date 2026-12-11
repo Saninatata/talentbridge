@@ -13,7 +13,7 @@ import {
 } from 'lucide-react'
 
 type Opportunity = {
-  id: number
+  id: string
   title: string
   company: string
   category: string
