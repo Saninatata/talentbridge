@@ -116,3 +116,34 @@
 .managed-actions button{padding:8px 10px;font-size:9px}
 .managed-actions a{color:#78836f;padding:6px}
 @media(max-width:650px){.org-workspace{padding:22px 0}.org-form{grid-template-columns:1fr}.org-span{grid-column:auto}.org-form-panel,.org-list-panel{padding:16px}.managed-item{align-items:flex-start;flex-direction:column}.managed-actions{width:100%}.org-form-actions button{flex:1}}
+
+
+.matching-page{padding-top:34px}
+.matching-method{display:flex;align-items:flex-start;gap:11px;padding:14px 16px;margin:20px 0;background:#f0f3ed;border:1px solid #e1e8dc;border-radius:8px;color:#65745d;font-size:10px;line-height:1.65}
+.matching-method svg{flex:none;margin-top:1px}
+.match-profile-hint{padding:11px 14px;margin:10px 0;background:#faf6e9;border:1px solid #eee5cf;border-radius:7px;color:#87754d;font-size:10px}
+.match-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}
+.match-summary-grid .metric-card{min-height:100px}
+.match-results-panel{padding:21px;margin-top:17px}
+.match-results-list{display:grid;margin-top:16px}
+.match-result{padding:19px 0;border-top:1px solid #eff0ec}
+.match-result-top{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.match-result-company{font-size:9px;color:#8d9288}
+.match-result-top h3{font:700 14px Manrope,sans-serif;color:#353a32;margin:6px 0}
+.match-score{min-width:68px;text-align:right;font:800 21px Manrope,sans-serif;color:#536b4d}
+.match-score small{display:block;font:500 8px 'DM Sans',sans-serif;color:#92978d;margin-top:2px}
+.match-result-description{font-size:10px;line-height:1.65;color:#777d72;margin:8px 0}
+.match-progress{height:5px;border-radius:5px;background:#eff1ec;overflow:hidden;margin:12px 0}
+.match-progress span{height:100%;display:block;background:#84977b;border-radius:5px}
+.match-skill-groups{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.match-skill-groups>div>strong{font-size:9px;color:#646b5f}
+.match-skill-groups .skill-tags{margin-top:7px}
+.match-skill-groups .skill-tags small{font-size:9px;color:#999d94}
+.skill-tags span.skill-match{background:#edf3e9;color:#58734f}
+.skill-tags span.skill-gap{background:#f5f1e8;color:#8a7854}
+.match-no-data{font-size:9px;color:#969a91;margin:12px 0}
+.match-result-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;font-size:9px;color:#92978d}
+.match-result-footer a{display:flex;align-items:center;gap:5px;color:#5f7656;text-decoration:none;font-weight:700}
+.match-eligibility{font-size:9px;line-height:1.6;color:#858a80;margin:10px 0 0}
+.match-eligibility strong{color:#626a5c}
+@media(max-width:650px){.matching-page{padding:22px 0}.match-summary-grid{grid-template-columns:1fr}.match-summary-grid .metric-card{min-height:86px}.match-results-panel{padding:16px}.match-skill-groups{grid-template-columns:1fr}.match-result-top h3{font-size:12px}}
