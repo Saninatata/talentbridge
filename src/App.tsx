@@ -96,7 +96,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
   const pageTitle = active === 'Overview' ? 'Overview' : active
 
   if (!profileReady) return <div className="auth-loading">Preparing your workspace…</div>
-  if (!hasProfile || editingProfile) return <ProfileScreen userId={user.id} email={user.email} onSaved={() => { setHasProfile(true); setEditingProfile(false) }} onCancel={hasProfile ? () => setEditingProfile(false) : undefined } />
+  if (!hasProfile || editingProfile) return <ProfileScreen userId={user.id} email={user.email} onSaved={() => { setHasProfile(true); setEditingProfile(false) }} onCancel={hasProfile ? () => setEditingProfile(false) : undefined } onSignOut={onSignOut} />
 
   return (
     <div className="app-shell">
