@@ -10,6 +10,7 @@ import ApplicationsScreen from './components/ApplicationsScreen'
 import TalentDiscovery from './components/TalentDiscovery'
 import IntroductionsScreen from './components/IntroductionsScreen'
 import NotificationsBell from './components/NotificationsBell'
+import AdminVerificationScreen from './components/AdminVerificationScreen'
 import {
   Activity, ArrowDownRight, ArrowRight, ArrowUpRight, BriefcaseBusiness,
   Building2, CheckCircle2, ChevronDown, CircleHelp, Command, Compass, FileText,
@@ -72,6 +73,18 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
   const [profileReady, setProfileReady] = useState(false)
   const [hasProfile, setHasProfile] = useState(false)
   const [editingProfile, setEditingProfile] = useState(false)
+  const [isPlatformAdmin, setIsPlatformAdmin] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    if (!supabase) return
+    supabase.rpc('is_platform_admin').then(({ data, error }) => {
+      if (!active) return
+      if (error) console.error('Could not check platform admin access:', error.message)
+      setIsPlatformAdmin(data === true)
+    })
+    return () => { active = false }
+  }, [user.id])
 
   useEffect(() => {
     let active = true
@@ -179,6 +192,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
         <nav className="main-nav">
           <button className="nav-item" onClick={() => { setEditingProfile(true); setSidebarOpen(false) }}><Users size={18}/><span>My profile</span></button>
           <button className={`nav-item ${active === 'Organizations' ? 'active' : ''}`} onClick={() => { setActive('Organizations'); setSidebarOpen(false) }}><Building2 size={18}/><span>Organizations</span></button>
+          {isPlatformAdmin && <button className={`nav-item ${active === 'Admin verification' ? 'active' : ''}`} onClick={() => { setActive('Admin verification'); setSidebarOpen(false) }}><ShieldCheck size={18}/><span>Admin verification</span></button>}
           <button className="nav-item" onClick={() => setActive('Analytics')}><Activity size={18}/><span>Analytics</span></button>
         </nav>
 
@@ -201,7 +215,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
         </header>
 
         <div className="page-content">
-          {active === 'Organizations' ? <OrganizationWorkspace userId={user.id} /> : active === 'Introductions' ? <IntroductionsScreen userId={user.id} initialThreadId={initialThreadId} onInitialThreadOpened={() => setInitialThreadId(null)} /> : active === 'Talent pool' ? <TalentDiscovery userId={user.id} /> : active === 'AI matching' ? <MatchingScreen userId={user.id} /> : active === 'Applications' ? <ApplicationsScreen userId={user.id} /> : <>
+          {active === 'Admin verification' && isPlatformAdmin ? <AdminVerificationScreen /> : active === 'Organizations' ? <OrganizationWorkspace userId={user.id} /> : active === 'Introductions' ? <IntroductionsScreen userId={user.id} initialThreadId={initialThreadId} onInitialThreadOpened={() => setInitialThreadId(null)} /> : active === 'Talent pool' ? <TalentDiscovery userId={user.id} /> : active === 'AI matching' ? <MatchingScreen userId={user.id} /> : active === 'Applications' ? <ApplicationsScreen userId={user.id} /> : <>
           <div className="welcome-row">
             <div><div className="eyebrow"><span className="eyebrow-line"/> MONDAY, YOUR WORKSPACE</div><h1>{active === 'Overview' ? 'Good to see you.' : pageTitle}<span className="title-period">.</span></h1><p className="page-subtitle">Your talent and opportunity intelligence, all in one place.</p></div>
             <button className="primary-button" onClick={() => setActive('Opportunities')}><Plus size={17}/> Explore opportunities</button>
