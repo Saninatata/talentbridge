@@ -321,3 +321,32 @@
 .managed-status.verified,.managed-status.approved{background:#edf3e9;color:#55734c}
 .managed-status.pending{background:#f6f2e9;color:#92794d}
 .managed-status.rejected{background:#f5eeee;color:#936c68}
+
+
+/* Platform admin organization verification */
+.admin-verification-page{padding:4px 0 32px}
+.admin-review-summary{display:flex;align-items:center;gap:10px;padding:14px 16px;margin:18px 0;background:#f1f4ee;border:1px solid #e3e9de;border-radius:8px;color:#65745d;font-size:10px}
+.admin-review-summary strong{font:700 17px Manrope,sans-serif;color:#394a35}
+.admin-request-list{display:grid;gap:13px}
+.admin-request-card{padding:20px}
+.admin-request-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding-bottom:15px;border-bottom:1px solid #eff0ec}
+.admin-request-heading h2{font:700 16px Manrope,sans-serif;color:#363b33;margin:6px 0}
+.admin-request-heading>div>span{font-size:9px;color:#999d94}
+.admin-evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px 0}
+.admin-evidence-grid>div{display:grid;gap:5px;min-width:0}
+.admin-evidence-grid small,.admin-explanation small,.admin-review-controls label{font-size:9px;font-weight:700;color:#8b9086}
+.admin-evidence-grid span,.admin-evidence-grid a{display:flex;align-items:center;gap:5px;font-size:10px;color:#596052;overflow-wrap:anywhere}
+.admin-evidence-grid a{color:#607957;text-decoration:none;font-weight:700}
+.admin-evidence-grid .admin-id{font-size:8px;color:#969b91}
+.admin-explanation{padding:13px;background:#fafbf8;border:1px solid #eef0ea;border-radius:7px}
+.admin-explanation p{font-size:10px;line-height:1.7;color:#60675b;white-space:pre-wrap;margin:7px 0 0}
+.admin-review-controls{display:grid;gap:12px;margin-top:15px}
+.admin-review-controls label{display:grid;gap:7px}
+.admin-review-controls textarea{width:100%;resize:vertical;border:1px solid #e5e8e1;border-radius:7px;padding:10px 11px;font:10px 'DM Sans',sans-serif;color:#42483e;outline-color:#9aa991}
+.admin-review-controls>div{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.admin-review-controls .admin-reject{color:#936c68;border-color:#eadedb}
+.admin-reviewed-label{padding-top:13px;margin-top:13px;border-top:1px solid #eff0ec;color:#92978d;font-size:9px}
+.admin-empty{min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#899184}
+.admin-empty strong{font:700 13px Manrope,sans-serif;color:#4a5045}
+.admin-empty span{font-size:10px}
+@media(max-width:650px){.admin-request-card{padding:15px}.admin-evidence-grid{grid-template-columns:1fr}.admin-request-heading{align-items:flex-start}.admin-review-controls>div button{flex:1;justify-content:center}}
