@@ -6,7 +6,7 @@ type Applicant = {
   id: string
   status: string
   employer_stage: string
-  employer_notes: string | null
+  cover_letter: string
   applied_at: string | null
   created_at: string
   candidate: {
@@ -21,7 +21,7 @@ type Applicant = {
   opportunity: { id: string; title: string; organizations?: { name: string } | null } | null
 }
 
-const stages = ['new', 'reviewing', 'shortlisted', 'interview', 'offered', 'rejected']
+const stages = ['received', 'reviewing', 'shortlisted', 'interview', 'offered', 'rejected']
 const stageLabel = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
 
 export default function ApplicantManagement({ userId }: { userId: string }) {
@@ -43,10 +43,9 @@ export default function ApplicantManagement({ userId }: { userId: string }) {
       setLoading(true)
       setError('')
       const { data, error: loadError } = await supabase
-        .from('applications')
-        .select('id,status,employer_stage,employer_notes,applied_at,created_at,profiles(full_name,headline,location,portfolio_url,linkedin_url,github_url,talent_skills(proficiency,years_experience,skills(name))),opportunities!inner(id,title,organizations(name))')
-        .neq('status', 'saved')
-        .order('created_at', { ascending: false })
+        .from('opportunity_submissions')
+        .select('id,status,cover_letter,submitted_at,profiles(full_name,headline,location,portfolio_url,linkedin_url,github_url,talent_skills(proficiency,years_experience,skills(name))),opportunities!inner(id,title,organizations(name))')
+        .order('submitted_at', { ascending: false })
 
       if (!active) return
       if (loadError) {
@@ -56,17 +55,17 @@ export default function ApplicantManagement({ userId }: { userId: string }) {
         const mapped = (data ?? []).map((row: any) => ({
           id: row.id,
           status: row.status,
-          employer_stage: row.employer_stage || 'new',
-          employer_notes: row.employer_notes,
-          applied_at: row.applied_at,
-          created_at: row.created_at,
+          employer_stage: row.status || 'received',
+          cover_letter: row.cover_letter || '',
+          applied_at: row.submitted_at,
+          created_at: row.submitted_at,
           candidate: row.profiles || null,
           opportunity: row.opportunities || null,
         })) as Applicant[]
         setItems(mapped)
         setDrafts(Object.fromEntries(mapped.map(item => [item.id, {
           stage: item.employer_stage,
-          notes: item.employer_notes || '',
+          notes: '',
         }])))
       }
       setLoading(false)
@@ -84,7 +83,7 @@ export default function ApplicantManagement({ userId }: { userId: string }) {
   }, [items])
 
   const visible = useMemo(() => items.filter(item => {
-    const draft = drafts[item.id] || { stage: item.employer_stage, notes: item.employer_notes || '' }
+    const draft = drafts[item.id] || { stage: item.employer_stage, notes: '' }
     const candidate = item.candidate
     const skills = (candidate?.talent_skills || []).map(link => link.skills?.name || '').join(' ')
     const haystack = [candidate?.full_name, candidate?.headline, candidate?.location, item.opportunity?.title, skills].join(' ').toLowerCase()
@@ -95,7 +94,7 @@ export default function ApplicantManagement({ userId }: { userId: string }) {
 
   const counts = useMemo(() => ({
     total: items.length,
-    reviewing: items.filter(item => ['new', 'reviewing'].includes(item.employer_stage)).length,
+    reviewing: items.filter(item => ['received', 'reviewing'].includes(item.employer_stage)).length,
     shortlisted: items.filter(item => item.employer_stage === 'shortlisted').length,
     interview: items.filter(item => item.employer_stage === 'interview').length,
   }), [items])
@@ -105,14 +104,14 @@ export default function ApplicantManagement({ userId }: { userId: string }) {
     const draft = drafts[item.id]
     if (!draft) return
     setSavingId(item.id); setError(''); setNotice('')
-    const { error: saveError } = await supabase.from('applications')
-      .update({ employer_stage: draft.stage, employer_notes: draft.notes.trim() || null })
+    const { error: saveError } = await supabase.from('opportunity_submissions')
+      .update({ status: draft.stage })
       .eq('id', item.id)
     if (saveError) setError(saveError.message)
     else {
       setNotice('Candidate review updated.')
       setItems(current => current.map(row => row.id === item.id
-        ? { ...row, employer_stage: draft.stage, employer_notes: draft.notes.trim() || null }
+        ? { ...row, employer_stage: draft.stage, status: draft.stage }
         : row))
     }
     setSavingId('')
@@ -130,7 +129,7 @@ export default function ApplicantManagement({ userId }: { userId: string }) {
 
     <div className="application-metrics applicant-metrics">
       <div className="metric-card"><div className="metric-top"><span>Applicants</span><Users size={17}/></div><div className="metric-bottom"><strong>{counts.total}</strong><span>Applied or beyond</span></div></div>
-      <div className="metric-card"><div className="metric-top"><span>Under review</span><Filter size={17}/></div><div className="metric-bottom"><strong>{counts.reviewing}</strong><span>New and reviewing</span></div></div>
+      <div className="metric-card"><div className="metric-top"><span>Under review</span><Filter size={17}/></div><div className="metric-bottom"><strong>{counts.reviewing}</strong><span>Received and reviewing</span></div></div>
       <div className="metric-card"><div className="metric-top"><span>Shortlisted</span><Check size={17}/></div><div className="metric-bottom"><strong>{counts.shortlisted}</strong><span>Selected for consideration</span></div></div>
       <div className="metric-card"><div className="metric-top"><span>Interview</span><BriefcaseBusiness size={17}/></div><div className="metric-bottom"><strong>{counts.interview}</strong><span>In interview stage</span></div></div>
     </div>
@@ -150,7 +149,7 @@ export default function ApplicantManagement({ userId }: { userId: string }) {
 
       {loading ? <div className="empty-state">Loading applicants…</div>
         : error && items.length === 0 ? null
-        : visible.length === 0 ? <div className="empty-state">{items.length === 0 ? 'No applications have been recorded for your opportunities yet. Candidates who mark a listing as applied will appear here.' : 'No candidates match these filters.'}</div>
+        : visible.length === 0 ? <div className="empty-state">{items.length === 0 ? 'No direct applications have been submitted to your opportunities yet.' : 'No candidates match these filters.'}</div>
         : <div className="applicant-list">
           {visible.map(item => {
             const candidate = item.candidate
@@ -163,7 +162,7 @@ export default function ApplicantManagement({ userId }: { userId: string }) {
                 <div className="applicant-identity">
                   <div className="applicant-name-row"><h3>{name}</h3><span className={'application-status status-' + draft.stage}>{stageLabel(draft.stage)}</span></div>
                   <p>{candidate?.headline || 'Headline not added'}{candidate?.location ? ' · ' + candidate.location : ''}</p>
-                  <div className="applicant-context">{item.opportunity?.title || 'Opportunity'} · {item.opportunity?.organizations?.name || 'Organization'}</div>
+                  <div className="applicant-context">{item.opportunity?.title || 'Opportunity'} · {item.opportunity?.organizations?.name || 'Organization'}</div>{item.cover_letter && <blockquote className="applicant-cover-letter">{item.cover_letter}</blockquote>}
                   <div className="talent-skill-tags applicant-skills">{skills.length ? skills.map(skill => <span key={skill}>{skill}</span>) : <small>No skills listed</small>}</div>
                   <div className="applicant-links">
                     {candidate?.portfolio_url && <a href={candidate.portfolio_url} target="_blank" rel="noreferrer">Portfolio <ExternalLink size={12}/></a>}
@@ -175,9 +174,9 @@ export default function ApplicantManagement({ userId }: { userId: string }) {
               </div>
               <div className="applicant-review">
                 <label>Review stage<select value={draft.stage} onChange={event => updateDraft(item.id, { stage: event.target.value })}>{stages.map(stage => <option key={stage} value={stage}>{stageLabel(stage)}</option>)}</select></label>
-                <label>Private employer notes<textarea rows={2} maxLength={2000} value={draft.notes} placeholder="Internal evaluation notes (not visible to the candidate)…" onChange={event => updateDraft(item.id, { notes: event.target.value })}/></label>
+                <p className="applicant-private-note-hint">Candidate profile and submitted cover letter are shown above.</p>
                 <div className="applicant-actions">
-                  <span>{draft.notes.length}/2000</span>
+                  <span>Review stage</span>
                   <button className="application-save" onClick={() => void saveReview(item)} disabled={savingId === item.id}><Save size={13}/> Save review</button>
                 </div>
               </div>
@@ -185,6 +184,6 @@ export default function ApplicantManagement({ userId }: { userId: string }) {
           })}
         </div>}
     </section>
-    <p className="application-disclaimer">TalentBridge records the employer's review stage and private notes. A status change is not a verified hiring outcome, and private notes are never shown in the candidate tracker.</p>
+    <p className="application-disclaimer">These are applications submitted directly through TalentBridge. Review stages are controlled by the opportunity creator and do not represent verified hiring outcomes.</p>
   </div>
 }
