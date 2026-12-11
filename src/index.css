@@ -77,3 +77,5 @@
 
 
 .global-signout{position:fixed;top:16px;right:18px;z-index:10000;border:1px solid #dfe4da;border-radius:8px;background:#fff;color:#4f6149;padding:9px 14px;font:700 11px 'DM Sans',sans-serif;box-shadow:0 3px 14px rgba(25,35,25,.08);cursor:pointer}.global-signout:hover{background:#f0f3ed;color:#293c2d}
+
+.opportunity-error{padding:14px;border:1px solid #f0d8d3;background:#fbf1ef;color:#995b50;border-radius:7px;font-size:10px;line-height:1.5}.company-avatar.green{background:#edf2e9;color:#58704f}.card-arrow{text-decoration:none}
