@@ -1,5 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
+import type { User } from '@supabase/supabase-js'
+import { supabase } from './lib/supabase'
+import AuthScreen from './components/AuthScreen'
 import {
   Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Bell, BriefcaseBusiness,
   Building2, CheckCircle2, ChevronDown, CircleHelp, Command, Compass, FileText,
@@ -37,6 +40,28 @@ const navItems = [
 ]
 
 function App() {
+  const [user, setUser] = useState<User | null>(null)
+  const [authReady, setAuthReady] = useState(false)
+
+  useEffect(() => {
+    if (!supabase) { setAuthReady(true); return }
+    supabase.auth.getSession().then(({ data }) => {
+      setUser(data.session?.user ?? null)
+      setAuthReady(true)
+    })
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null)
+      setAuthReady(true)
+    })
+    return () => subscription.unsubscribe()
+  }, [])
+
+  if (!authReady) return <div className="auth-loading">Loading TalentBridge…</div>
+  if (!user) return <AuthScreen />
+  return <Dashboard user={user} onSignOut={() => { void supabase?.auth.signOut() }} />
+}
+
+function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
   const [active, setActive] = useState('Overview')
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('All categories')
@@ -85,7 +110,7 @@ function App() {
         <div className="sidebar-bottom">
           <div className="help-card"><div className="help-icon"><CircleHelp size={17}/></div><strong>Need a hand?</strong><p>Explore the platform guide and learn how TalentBridge works.</p><button onClick={() => setActive('Help center')}>Visit help center <ArrowRight size={13}/></button></div>
           <button className="nav-item" onClick={() => setActive('Settings')}><Settings size={18}/><span>Settings</span></button>
-          <div className="user-profile"><div className="profile-avatar">MS</div><div className="profile-copy"><strong>Workspace Admin</strong><span>Administrator</span></div><MoreHorizontal size={18} className="muted-icon"/></div>
+          <div className="user-profile"><div className="profile-avatar">MS</div><div className="profile-copy"><strong>{user.user_metadata?.full_name || user.email || "TalentBridge member"}</strong><span>Signed in</span></div><button className="signout-button" onClick={onSignOut}>Sign out</button></div>
         </div>
       </aside>
 
@@ -96,7 +121,7 @@ function App() {
           <div className="topbar-actions">
             <div className="system-status"><span className="status-dot"/><span>System operational</span></div>
             <button className="icon-button notification-button" aria-label="Notifications"><Bell size={18}/><i/></button>
-            <div className="top-avatar">MS</div>
+            <div className="top-avatar">{(user.user_metadata?.full_name || user.email || "TB").slice(0, 2).toUpperCase()}</div>
           </div>
         </header>
 
