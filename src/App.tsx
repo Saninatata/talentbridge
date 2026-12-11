@@ -1,0 +1,169 @@
+import { useMemo, useState } from 'react'
+import {
+  Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Bell, BriefcaseBusiness,
+  Building2, CheckCircle2, ChevronDown, CircleHelp, Command, Compass, FileText,
+  Filter, LayoutDashboard, LogOut, Menu, MoreHorizontal, Plus, Search, Settings,
+  ShieldCheck, Sparkles, Users, X, Zap
+} from 'lucide-react'
+
+type Opportunity = {
+  id: number
+  title: string
+  company: string
+  category: string
+  location: string
+  skills: string[]
+  reward: string
+  rewardType: string
+  status: string
+  match: number
+  initials: string
+  tone: string
+}
+
+const opportunities: Opportunity[] = [
+  { id: 1, title: 'AI Coding Evaluation Specialist', company: 'Turing', category: 'Software', location: 'Remote · Region restrictions apply', skills: ['Python', 'Code review', 'JavaScript'], reward: '$500', rewardType: 'Advertised referral reward', status: 'Review eligibility', match: 86, initials: 'T', tone: 'blue' },
+  { id: 2, title: 'Image Editing Quality Analyst', company: 'Turing', category: 'Creative', location: 'Remote · Verify country eligibility', skills: ['Photoshop', 'Illustrator', 'Visual QA'], reward: '$100', rewardType: 'Advertised referral reward', status: 'Review eligibility', match: 78, initials: 'T', tone: 'violet' },
+  { id: 3, title: 'Python Backend Developer', company: 'Demo opportunity', category: 'Software', location: 'Remote · Illustrative listing', skills: ['Python', 'FastAPI', 'PostgreSQL'], reward: 'Not listed', rewardType: 'No reward information', status: 'Demo listing', match: 72, initials: 'D', tone: 'amber' },
+]
+
+const navItems = [
+  { label: 'Overview', icon: LayoutDashboard },
+  { label: 'Opportunities', icon: Compass },
+  { label: 'Talent pool', icon: Users },
+  { label: 'AI matching', icon: Sparkles },
+  { label: 'Applications', icon: FileText },
+]
+
+function App() {
+  const [active, setActive] = useState('Overview')
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState('All categories')
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [showAll, setShowAll] = useState(false)
+
+  const filtered = useMemo(() => opportunities.filter((item) => {
+    const matchesQuery = `${item.title} ${item.company} ${item.skills.join(' ')}`.toLowerCase().includes(query.toLowerCase())
+    const matchesCategory = category === 'All categories' || item.category === category
+    return matchesQuery && matchesCategory
+  }), [query, category])
+
+  const pageTitle = active === 'Overview' ? 'Overview' : active
+
+  return (
+    <div className="app-shell">
+      {sidebarOpen && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setSidebarOpen(false)} />}
+      <aside className={`sidebar ${sidebarOpen ? 'sidebar-open' : ''}`}>
+        <div className="brand-lockup">
+          <div className="brand-mark"><Command size={19} strokeWidth={2.4} /></div>
+          <div><strong>talentbridge</strong><span>INTELLIGENCE PLATFORM</span></div>
+          <button className="icon-button sidebar-close" onClick={() => setSidebarOpen(false)} aria-label="Close menu"><X size={18}/></button>
+        </div>
+
+        <div className="workspace-switch">
+          <div className="workspace-avatar">TB</div>
+          <div className="workspace-copy"><strong>TalentBridge</strong><span>Workspace</span></div>
+          <ChevronDown size={15} className="muted-icon"/>
+        </div>
+
+        <div className="nav-label">WORKSPACE</div>
+        <nav className="main-nav">
+          {navItems.map(({ label, icon: Icon }) => (
+            <button key={label} className={`nav-item ${active === label ? 'active' : ''}`} onClick={() => { setActive(label); setSidebarOpen(false) }}>
+              <Icon size={18}/><span>{label}</span>{label === 'AI matching' && <span className="nav-new">AI</span>}
+            </button>
+          ))}
+        </nav>
+
+        <div className="nav-label nav-label-spaced">MANAGE</div>
+        <nav className="main-nav">
+          <button className="nav-item" onClick={() => setActive('Organizations')}><Building2 size={18}/><span>Organizations</span></button>
+          <button className="nav-item" onClick={() => setActive('Analytics')}><Activity size={18}/><span>Analytics</span></button>
+        </nav>
+
+        <div className="sidebar-bottom">
+          <div className="help-card"><div className="help-icon"><CircleHelp size={17}/></div><strong>Need a hand?</strong><p>Explore the platform guide and learn how TalentBridge works.</p><button onClick={() => setActive('Help center')}>Visit help center <ArrowRight size={13}/></button></div>
+          <button className="nav-item" onClick={() => setActive('Settings')}><Settings size={18}/><span>Settings</span></button>
+          <div className="user-profile"><div className="profile-avatar">MS</div><div className="profile-copy"><strong>Workspace Admin</strong><span>Administrator</span></div><MoreHorizontal size={18} className="muted-icon"/></div>
+        </div>
+      </aside>
+
+      <main className="main-area">
+        <header className="topbar">
+          <button className="icon-button mobile-menu" onClick={() => setSidebarOpen(true)} aria-label="Open menu"><Menu size={20}/></button>
+          <div className="breadcrumbs"><span>Workspace</span><span className="crumb-slash">/</span><strong>{pageTitle}</strong></div>
+          <div className="topbar-actions">
+            <div className="system-status"><span className="status-dot"/><span>System operational</span></div>
+            <button className="icon-button notification-button" aria-label="Notifications"><Bell size={18}/><i/></button>
+            <div className="top-avatar">MS</div>
+          </div>
+        </header>
+
+        <div className="page-content">
+          <div className="welcome-row">
+            <div><div className="eyebrow"><span className="eyebrow-line"/> MONDAY, YOUR WORKSPACE</div><h1>{active === 'Overview' ? 'Good to see you.' : pageTitle}<span className="title-period">.</span></h1><p className="page-subtitle">Your talent and opportunity intelligence, all in one place.</p></div>
+            <button className="primary-button" onClick={() => setActive('Opportunities')}><Plus size={17}/> Explore opportunities</button>
+          </div>
+
+          {active !== 'Overview' && <div className="notice-banner"><Sparkles size={17}/><span><strong>{active}</strong> workspace view is being prepared. Explore the overview and opportunity directory in this MVP foundation.</span></div>}
+
+          <section className="metric-grid">
+            <Metric label="Opportunities tracked" value="03" change="Demo dataset" icon={<BriefcaseBusiness size={18}/>} />
+            <Metric label="Talent profiles" value="00" change="No candidates added" icon={<Users size={18}/>} />
+            <Metric label="Potential matches" value="02" change="Illustrative scores" icon={<Sparkles size={18}/>} />
+            <Metric label="Verified outcomes" value="00" change="No confirmed outcomes" icon={<ShieldCheck size={18}/>} />
+          </section>
+
+          <section className="content-grid">
+            <div className="panel opportunities-panel">
+              <div className="panel-heading"><div><div className="section-kicker">DISCOVER</div><h2>Opportunity explorer</h2><p>Find roles that align with real, documented skills.</p></div><button className="text-button" onClick={() => setShowAll(!showAll)}>{showAll ? 'Show less' : 'View all'} <ArrowRight size={15}/></button></div>
+              <div className="filters-row">
+                <div className="search-field"><Search size={16}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search roles, skills or companies..." /></div>
+                <label className="select-filter"><Filter size={15}/><select value={category} onChange={(e) => setCategory(e.target.value)}><option>All categories</option><option>Software</option><option>Creative</option></select></label>
+              </div>
+              <div className="opportunity-list">
+                {(showAll ? filtered : filtered.slice(0, 3)).map((item) => <OpportunityCard key={item.id} item={item}/>)}
+                {filtered.length === 0 && <div className="empty-state">No opportunities match that search. Try another keyword or category.</div>}
+              </div>
+              <div className="dataset-note"><ShieldCheck size={14}/> Demo data for interface testing. Confirm live availability, location rules and reward terms with each provider.</div>
+            </div>
+
+            <div className="right-column">
+              <div className="panel match-panel">
+                <div className="panel-heading compact"><div><div className="section-kicker">INTELLIGENCE</div><h2>Matching overview</h2></div><button className="icon-button small-icon" aria-label="More matching options"><MoreHorizontal size={19}/></button></div>
+                <div className="match-visual"><div className="match-ring"><div><strong>78%</strong><span>sample match</span></div></div></div>
+                <h3>Skills alignment snapshot</h3><p className="match-description">A sample profile overlaps with several listed skills. This is not a hiring prediction.</p>
+                <div className="skill-line"><div><span>Python</span><strong>Strong overlap</strong></div><i className="skill-track"><b style={{width:'88%'}}/></i></div>
+                <div className="skill-line"><div><span>AI evaluation</span><strong>Needs evidence</strong></div><i className="skill-track"><b className="track-muted" style={{width:'46%'}}/></i></div>
+                <div className="skill-line"><div><span>Professional experience</span><strong>Not assessed</strong></div><i className="skill-track"><b className="track-muted" style={{width:'28%'}}/></i></div>
+                <button className="outline-button full-button" onClick={() => setActive('AI matching')}>Explore matching <ArrowRight size={15}/></button>
+              </div>
+
+              <div className="insight-card"><div className="insight-icon"><Zap size={18}/></div><div><strong>Build a stronger talent signal</strong><p>Add verified skills and portfolio evidence to make future matches more informative.</p><button onClick={() => setActive('Talent pool')}>Explore talent profiles <ArrowUpRight size={14}/></button></div></div>
+            </div>
+          </section>
+
+          <section className="bottom-grid">
+            <div className="panel activity-panel"><div className="panel-heading compact"><div><div className="section-kicker">WORKSPACE</div><h2>Recent activity</h2></div><button className="icon-button small-icon" aria-label="Activity options"><MoreHorizontal size={19}/></button></div><div className="activity-empty"><div className="activity-empty-icon"><Activity size={19}/></div><div><strong>Your activity will appear here</strong><p>As you add talent and track opportunities, this feed will keep you updated.</p></div></div></div>
+            <div className="panel readiness-panel"><div className="panel-heading compact"><div><div className="section-kicker">GET STARTED</div><h2>Workspace readiness</h2></div><span className="readiness-count">1 / 4</span></div><div className="readiness-progress"><span/></div><div className="readiness-item done"><CheckCircle2 size={17}/><span>Create your workspace</span><strong>Done</strong></div><div className="readiness-item"><span className="readiness-circle"/> <span>Connect your data source</span><small>Next</small></div><div className="readiness-item"><span className="readiness-circle"/> <span>Add your first talent profile</span></div><div className="readiness-item"><span className="readiness-circle"/> <span>Review your first match</span></div></div>
+          </section>
+          <footer className="footer"><span>© 2026 TalentBridge</span><span>Built for better talent connections.</span><span><span className="footer-dot"/> Demo environment</span></footer>
+        </div>
+      </main>
+    </div>
+  )
+}
+
+function Metric({ label, value, change, icon }: { label: string; value: string; change: string; icon: React.ReactNode }) {
+  return <div className="metric-card"><div className="metric-top"><span>{label}</span><div className="metric-icon">{icon}</div></div><div className="metric-bottom"><strong>{value}</strong><span>{change}</span></div><div className="metric-decoration"><ArrowDownRight size={37}/></div></div>
+}
+
+function OpportunityCard({ item }: { item: Opportunity }) {
+  return <article className="opportunity-card">
+    <div className={`company-avatar ${item.tone}`}>{item.initials}</div>
+    <div className="opportunity-main"><div className="opportunity-title-row"><h3>{item.title}</h3><span className="match-pill">{item.match}% match</span></div><div className="company-line">{item.company}<span>·</span>{item.category}<span>·</span>{item.location}</div><div className="skill-tags">{item.skills.map(skill => <span key={skill}>{skill}</span>)}</div><div className="opportunity-meta"><span className="opportunity-status"><span/> {item.status}</span><span className="reward-label">{item.reward} <small>{item.rewardType}</small></span></div></div>
+    <button className="card-arrow" aria-label={`View ${item.title}`}><ArrowUpRight size={17}/></button>
+  </article>
+}
+
+export default App
