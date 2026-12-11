@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
+import type { ReactNode } from 'react'
 import {
   Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Bell, BriefcaseBusiness,
   Building2, CheckCircle2, ChevronDown, CircleHelp, Command, Compass, FileText,
-  Filter, LayoutDashboard, LogOut, Menu, MoreHorizontal, Plus, Search, Settings,
+  Filter, LayoutDashboard, Menu, MoreHorizontal, Plus, Search, Settings,
   ShieldCheck, Sparkles, Users, X, Zap
 } from 'lucide-react'
 
@@ -154,7 +155,7 @@ function App() {
   )
 }
 
-function Metric({ label, value, change, icon }: { label: string; value: string; change: string; icon: React.ReactNode }) {
+function Metric({ label, value, change, icon }: { label: string; value: string; change: string; icon: ReactNode }) {
   return <div className="metric-card"><div className="metric-top"><span>{label}</span><div className="metric-icon">{icon}</div></div><div className="metric-bottom"><strong>{value}</strong><span>{change}</span></div><div className="metric-decoration"><ArrowDownRight size={37}/></div></div>
 }
 
