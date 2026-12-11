@@ -28,8 +28,6 @@ type Opportunity = {
   tone: string
 }
 
-const opportunities: Opportunity[] = []
-
 const navItems = [
   { label: 'Overview', icon: LayoutDashboard },
   { label: 'Opportunities', icon: Compass },
@@ -214,7 +212,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
               <div className="panel-heading"><div><div className="section-kicker">DISCOVER</div><h2>Opportunity explorer</h2><p>Find roles that align with real, documented skills.</p></div><button className="text-button" onClick={() => setShowAll(!showAll)}>{showAll ? 'Show less' : 'View all'} <ArrowRight size={15}/></button></div>
               <div className="filters-row">
                 <div className="search-field"><Search size={16}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search roles, skills or companies..." /></div>
-                <label className="select-filter"><Filter size={15}/><select value={category} onChange={(e) => setCategory(e.target.value)}><option>All categories</option><option>Software</option><option>Creative</option></select></label>
+                <label className="select-filter"><Filter size={15}/><select value={category} onChange={(e) => setCategory(e.target.value)}><option>All categories</option><option>job</option><option>internship</option><option>freelance</option><option>contract</option><option>scholarship</option></select></label>
               </div>
               <div className="opportunity-list">
                 {opportunitiesLoading && <div className="empty-state">Loading published opportunities…</div>}{opportunitiesError && <div className="opportunity-error">Could not load opportunities: {opportunitiesError}</div>}{!opportunitiesLoading && !opportunitiesError && (showAll ? filtered : filtered.slice(0, 3)).map((item) => <OpportunityCard key={item.id} item={item}/>)}
@@ -256,7 +254,7 @@ function Metric({ label, value, change, icon }: { label: string; value: string; 
 function OpportunityCard({ item }: { item: Opportunity }) {
   return <article className="opportunity-card">
     <div className={`company-avatar ${item.tone}`}>{item.initials}</div>
-    <div className="opportunity-main"><div className="opportunity-title-row"><h3>{item.title}</h3></div><div className="company-line">{item.company}<span>·</span>{item.category}<span>·</span>{item.location}</div><div className="skill-tags">{item.skills.map(skill => <span key={skill}>{skill}</span>)}</div><div className="opportunity-meta"><span className="opportunity-status"><span/> {item.status}</span><span className="reward-label">{item.reward} <small>{item.rewardType}</small></span></div></div>
+    <div className="opportunity-main"><div className="opportunity-title-row"><h3>{item.title}</h3></div><div className="company-line">{item.company}<span>·</span>{item.category}<span>·</span>{item.location}</div><p className="opportunity-description">{item.description}</p><p className="opportunity-eligibility">{item.eligibility}</p><div className="skill-tags">{item.skills.map(skill => <span key={skill}>{skill}</span>)}</div><div className="opportunity-meta"><span className="opportunity-status"><span/> {item.status}</span><span className="reward-label">{item.reward} <small>{item.rewardType}</small></span></div></div>
     {item.applicationUrl && <a className="card-arrow" aria-label={`Open application for ${item.title}`} href={item.applicationUrl} target="_blank" rel="noreferrer"><ArrowUpRight size={17}/></a>}
   </article>
 }
