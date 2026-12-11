@@ -9,6 +9,7 @@ import MatchingScreen from './components/MatchingScreen'
 import ApplicationsScreen from './components/ApplicationsScreen'
 import TalentDiscovery from './components/TalentDiscovery'
 import IntroductionsScreen from './components/IntroductionsScreen'
+import NotificationsBell from './components/NotificationsBell'
 import {
   Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Bell, BriefcaseBusiness,
   Building2, CheckCircle2, ChevronDown, CircleHelp, Command, Compass, FileText,
@@ -193,7 +194,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
           <div className="breadcrumbs"><span>Workspace</span><span className="crumb-slash">/</span><strong>{pageTitle}</strong></div>
           <div className="topbar-actions">
             <div className="system-status"><span className="status-dot"/><span>System operational</span></div>
-            <button className="icon-button notification-button" aria-label="Notifications"><Bell size={18}/><i/></button>
+            <NotificationsBell userId={user.id} onOpenIntroductions={() => setActive('Introductions')} />
             <div className="top-avatar">{(user.user_metadata?.full_name || user.email || "TB").slice(0, 2).toUpperCase()}</div>
           </div>
         </header>
