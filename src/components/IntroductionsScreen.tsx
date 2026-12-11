@@ -15,7 +15,7 @@ type RequestItem = {
 }
 type MessageItem = { id: string; referral_id: string; sender_id: string; body: string; created_at: string }
 
-export default function IntroductionsScreen({ userId }: { userId: string }) {
+export default function IntroductionsScreen({ userId, initialThreadId, onInitialThreadOpened }: { userId: string; initialThreadId?: string | null; onInitialThreadOpened?: () => void }) {
   const [items, setItems] = useState<RequestItem[]>([])
   const [loading, setLoading] = useState(true)
   const [savingId, setSavingId] = useState('')
@@ -71,6 +71,15 @@ export default function IntroductionsScreen({ userId }: { userId: string }) {
     setDraft('')
     await loadMessages(item)
   }
+
+  useEffect(() => {
+    if (!initialThreadId || activeThread || loading) return
+    const target = items.find(item => item.id === initialThreadId && item.status === 'accepted')
+    if (target) {
+      void openThread(target)
+      onInitialThreadOpened?.()
+    }
+  }, [initialThreadId, items, activeThread, loading])
 
   async function sendMessage() {
     if (!supabase || !activeThread || !draft.trim() || sending) return
