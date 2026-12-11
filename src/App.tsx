@@ -76,6 +76,20 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
   const [hasProfile, setHasProfile] = useState(false)
   const [editingProfile, setEditingProfile] = useState(false)
   const [isPlatformAdmin, setIsPlatformAdmin] = useState(false)
+  const [canManageApplicants, setCanManageApplicants] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    async function checkOpportunityCreator() {
+      if (!supabase) return
+      const { data, error } = await supabase.from('opportunities').select('id').eq('created_by', user.id).limit(1)
+      if (!active) return
+      if (error) console.error('Could not check opportunity creator access:', error.message)
+      setCanManageApplicants(Boolean(data?.length))
+    }
+    void checkOpportunityCreator()
+    return () => { active = false }
+  }, [user.id])
 
   useEffect(() => {
     let active = true
@@ -183,7 +197,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
 
         <div className="nav-label">WORKSPACE</div>
         <nav className="main-nav">
-          {navItems.map(({ label, icon: Icon }) => (
+          {navItems.filter(({ label }) => label !== 'Applicants' || canManageApplicants).map(({ label, icon: Icon }) => (
             <button key={label} className={`nav-item ${active === label ? 'active' : ''}`} onClick={() => { setActive(label); setSidebarOpen(false) }}>
               <Icon size={18}/><span>{label}</span>{label === 'AI matching' && <span className="nav-new">AI</span>}
             </button>
@@ -217,7 +231,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
         </header>
 
         <div className="page-content">
-          {active === 'Admin verification' && isPlatformAdmin ? <AdminVerificationScreen /> : active === 'Organizations' ? <OrganizationWorkspace userId={user.id} /> : active === 'Introductions' ? <IntroductionsScreen userId={user.id} initialThreadId={initialThreadId} onInitialThreadOpened={() => setInitialThreadId(null)} /> : active === 'Talent pool' ? <TalentDiscovery userId={user.id} /> : active === 'AI matching' ? <MatchingScreen userId={user.id} /> : active === 'Applications' ? <ApplicationsScreen userId={user.id} /> : active === 'Applicants' ? <ApplicantManagement userId={user.id} /> : <>
+          {active === 'Admin verification' && isPlatformAdmin ? <AdminVerificationScreen /> : active === 'Organizations' ? <OrganizationWorkspace userId={user.id} /> : active === 'Introductions' ? <IntroductionsScreen userId={user.id} initialThreadId={initialThreadId} onInitialThreadOpened={() => setInitialThreadId(null)} /> : active === 'Talent pool' ? <TalentDiscovery userId={user.id} /> : active === 'AI matching' ? <MatchingScreen userId={user.id} /> : active === 'Applications' ? <ApplicationsScreen userId={user.id} /> : active === 'Applicants' && canManageApplicants ? <ApplicantManagement userId={user.id} /> : <>
           <div className="welcome-row">
             <div><div className="eyebrow"><span className="eyebrow-line"/> MONDAY, YOUR WORKSPACE</div><h1>{active === 'Overview' ? 'Good to see you.' : pageTitle}<span className="title-period">.</span></h1><p className="page-subtitle">Your talent and opportunity intelligence, all in one place.</p></div>
             <button className="primary-button" onClick={() => setActive('Opportunities')}><Plus size={17}/> Explore opportunities</button>
