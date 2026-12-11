@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import type { User } from '@supabase/supabase-js'
 import { supabase } from './lib/supabase'
 import AuthScreen from './components/AuthScreen'
+import ProfileScreen from './components/ProfileScreen'
 import {
   Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Bell, BriefcaseBusiness,
   Building2, CheckCircle2, ChevronDown, CircleHelp, Command, Compass, FileText,
@@ -62,6 +63,27 @@ function App() {
 }
 
 function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
+  const [profileReady, setProfileReady] = useState(false)
+  const [hasProfile, setHasProfile] = useState(false)
+  const [editingProfile, setEditingProfile] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    async function checkProfile() {
+      if (!supabase) { setProfileReady(true); return }
+      const { data, error } = await supabase.from('profiles').select('id').eq('id', user.id).maybeSingle()
+      if (!active) return
+      if (error) console.error('Could not load profile:', error.message)
+      setHasProfile(Boolean(data))
+      setProfileReady(true)
+    }
+    void checkProfile()
+    return () => { active = false }
+  }, [user.id])
+
+  if (!profileReady) return <div className="auth-loading">Preparing your workspace…</div>
+  if (!hasProfile || editingProfile) return <ProfileScreen userId={user.id} email={user.email} onSaved={() => { setHasProfile(true); setEditingProfile(false) }} onCancel={hasProfile ? () => setEditingProfile(false) : undefined} />
+
   const [active, setActive] = useState('Overview')
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('All categories')
@@ -103,6 +125,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
 
         <div className="nav-label nav-label-spaced">MANAGE</div>
         <nav className="main-nav">
+          <button className="nav-item" onClick={() => { setEditingProfile(true); setSidebarOpen(false) }}><Users size={18}/><span>My profile</span></button>
           <button className="nav-item" onClick={() => setActive('Organizations')}><Building2 size={18}/><span>Organizations</span></button>
           <button className="nav-item" onClick={() => setActive('Analytics')}><Activity size={18}/><span>Analytics</span></button>
         </nav>
