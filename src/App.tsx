@@ -5,6 +5,7 @@ import { supabase } from './lib/supabase'
 import AuthScreen from './components/AuthScreen'
 import ProfileScreen from './components/ProfileScreen'
 import OrganizationWorkspace from './components/OrganizationWorkspace'
+import MatchingScreen from './components/MatchingScreen'
 import {
   Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Bell, BriefcaseBusiness,
   Building2, CheckCircle2, ChevronDown, CircleHelp, Command, Compass, FileText,
@@ -194,7 +195,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
         </header>
 
         <div className="page-content">
-          {active === 'Organizations' ? <OrganizationWorkspace userId={user.id} /> : <>
+          {active === 'Organizations' ? <OrganizationWorkspace userId={user.id} /> : active === 'AI matching' ? <MatchingScreen userId={user.id} /> : <>
           <div className="welcome-row">
             <div><div className="eyebrow"><span className="eyebrow-line"/> MONDAY, YOUR WORKSPACE</div><h1>{active === 'Overview' ? 'Good to see you.' : pageTitle}<span className="title-period">.</span></h1><p className="page-subtitle">Your talent and opportunity intelligence, all in one place.</p></div>
             <button className="primary-button" onClick={() => setActive('Opportunities')}><Plus size={17}/> Explore opportunities</button>
