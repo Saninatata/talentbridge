@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { FormEvent } from 'react'
 import { Building2, Plus, Save, Send, Pencil, X, ExternalLink } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
@@ -54,7 +55,7 @@ export default function OrganizationWorkspace({ userId }: { userId: string }) {
 
   useEffect(() => { void loadWorkspace() }, [userId])
 
-  async function createOrganization(event: React.FormEvent<HTMLFormElement>) {
+  async function createOrganization(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!supabase) return
     setBusy(true); setError(''); setMessage('')
@@ -88,7 +89,7 @@ export default function OrganizationWorkspace({ userId }: { userId: string }) {
 
   function resetForm() { setEditingId(null); setForm(emptyListing); setError(''); setMessage('') }
 
-  async function saveListing(event: React.FormEvent<HTMLFormElement>, status: 'draft' | 'published') {
+  async function saveListing(event: FormEvent<HTMLFormElement>, status: 'draft' | 'published') {
     event.preventDefault()
     if (!supabase) return
     setBusy(true); setError(''); setMessage('')
@@ -163,7 +164,7 @@ export default function OrganizationWorkspace({ userId }: { userId: string }) {
     </form></section>}
     <section className="panel org-form-panel">
       <div className="panel-heading compact"><div><div className="section-kicker">{editingId ? 'EDIT LISTING' : 'OPPORTUNITY COMPOSER'}</div><h2>{editingId ? 'Update opportunity' : 'Create an opportunity'}</h2><p>Save privately as a draft or publish it to the explorer.</p></div></div>
-      {organizations.length === 0 && <div className="org-inline-note">Create an organization first. You can still publish as an independent opportunity once you have an organization profile? No — select an organization to publish in this workspace.</div>}
+      {organizations.length === 0 && <div className="org-inline-note">Create an organization first, then select it here before saving or publishing an opportunity.</div>}
       <form className="org-form" onSubmit={e => { void saveListing(e, 'draft') }}>
         <label>Organization<select required value={form.organization_id} onChange={e => setForm(f => ({...f, organization_id:e.target.value}))}><option value="">Select an organization</option>{organizations.map(org => <option key={org.id} value={org.id}>{org.name} · Unverified</option>)}</select></label>
         <label>Opportunity type<select value={form.opportunity_type} onChange={e => setForm(f => ({...f, opportunity_type:e.target.value}))}><option value="job">Job</option><option value="internship">Internship</option><option value="freelance">Freelance</option><option value="contract">Contract</option><option value="scholarship">Scholarship</option><option value="volunteer">Volunteer</option></select></label>
@@ -177,7 +178,7 @@ export default function OrganizationWorkspace({ userId }: { userId: string }) {
         <label>Application URL<input value={form.application_url} onChange={e => setForm(f => ({...f,application_url:e.target.value}))} placeholder="https://..."/></label>
         <label>Application deadline<input type="date" value={form.deadline} onChange={e => setForm(f => ({...f,deadline:e.target.value}))}/></label>
         <label className="org-span">Required skills <small>Separate skills with commas (up to 20).</small><input value={form.skills} onChange={e => setForm(f => ({...f,skills:e.target.value}))} placeholder="Python, Communication, React"/></label>
-        <div className="org-span org-form-actions"><button type="submit" className="outline-button" disabled={busy || organizations.length === 0}><Save size={15}/> Save draft</button><button type="button" className="primary-button" disabled={busy || organizations.length === 0} onClick={e => { const formElement = e.currentTarget.form; if (formElement?.reportValidity()) void saveListing({ preventDefault: () => {} } as React.FormEvent<HTMLFormElement>, 'published') }}><Send size={15}/> Publish opportunity</button>{editingId && <button type="button" className="outline-button" onClick={resetForm}><X size={15}/> Cancel edit</button>}</div>
+        <div className="org-span org-form-actions"><button type="submit" className="outline-button" disabled={busy || organizations.length === 0}><Save size={15}/> Save draft</button><button type="button" className="primary-button" disabled={busy || organizations.length === 0} onClick={e => { const formElement = e.currentTarget.form; if (formElement?.reportValidity()) void saveListing({ preventDefault: () => {} } as FormEvent<HTMLFormElement>, 'published') }}><Send size={15}/> Publish opportunity</button>{editingId && <button type="button" className="outline-button" onClick={resetForm}><X size={15}/> Cancel edit</button>}</div>
       </form>
     </section>
     <section className="panel org-list-panel"><div className="panel-heading compact"><div><div className="section-kicker">YOUR LISTINGS</div><h2>Managed opportunities</h2></div><span className="readiness-count">{listings.length} total</span></div>
