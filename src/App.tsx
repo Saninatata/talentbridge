@@ -65,10 +65,7 @@ function App() {
 
   if (!authReady) return <div className="auth-loading">Loading TalentBridge…</div>
   if (!user) return <AuthScreen />
-  return <>
-    <button className="global-signout" type="button" onClick={() => { void supabase?.auth.signOut() }}>Sign out</button>
-    <Dashboard user={user} onSignOut={() => { void supabase?.auth.signOut() }} />
-  </>
+  return <Dashboard user={user} onSignOut={() => { void supabase?.auth.signOut() }} />
 }
 
 function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
