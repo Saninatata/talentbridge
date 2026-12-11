@@ -21,16 +21,14 @@ type Opportunity = {
   reward: string
   rewardType: string
   status: string
-  match: number
+  applicationUrl: string | null
+  description: string
+  eligibility: string
   initials: string
   tone: string
 }
 
-const opportunities: Opportunity[] = [
-  { id: 1, title: 'AI Coding Evaluation Specialist', company: 'Turing', category: 'Software', location: 'Remote · Region restrictions apply', skills: ['Python', 'Code review', 'JavaScript'], reward: '$500', rewardType: 'Advertised referral reward', status: 'Review eligibility', match: 86, initials: 'T', tone: 'blue' },
-  { id: 2, title: 'Image Editing Quality Analyst', company: 'Turing', category: 'Creative', location: 'Remote · Verify country eligibility', skills: ['Photoshop', 'Illustrator', 'Visual QA'], reward: '$100', rewardType: 'Advertised referral reward', status: 'Review eligibility', match: 78, initials: 'T', tone: 'violet' },
-  { id: 3, title: 'Python Backend Developer', company: 'Demo opportunity', category: 'Software', location: 'Remote · Illustrative listing', skills: ['Python', 'FastAPI', 'PostgreSQL'], reward: 'Not listed', rewardType: 'No reward information', status: 'Demo listing', match: 72, initials: 'D', tone: 'amber' },
-]
+const opportunities: Opportunity[] = []
 
 const navItems = [
   { label: 'Overview', icon: LayoutDashboard },
@@ -90,11 +88,56 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [showAll, setShowAll] = useState(false)
 
-  const filtered = useMemo(() => opportunities.filter((item) => {
+  const [liveOpportunities, setLiveOpportunities] = useState<Opportunity[]>([])
+  const [opportunitiesLoading, setOpportunitiesLoading] = useState(true)
+  const [opportunitiesError, setOpportunitiesError] = useState('')
+
+  useEffect(() => {
+    let active = true
+    async function loadOpportunities() {
+      if (!supabase) {
+        setOpportunitiesError('The opportunity database is not configured.')
+        setOpportunitiesLoading(false)
+        return
+      }
+      const { data, error } = await supabase
+        .from('opportunities')
+        .select('id,title,description,opportunity_type,location,is_remote,eligibility_notes,application_url,deadline,organizations(name),opportunity_skills(is_required,skills(name))')
+        .eq('status', 'published')
+        .order('created_at', { ascending: false })
+      if (!active) return
+      if (error) {
+        setOpportunitiesError(error.message)
+      } else {
+        const mapped = (data ?? []).map((row: any) => ({
+          id: row.id,
+          title: row.title,
+          company: row.organizations?.name || 'Independent opportunity',
+          category: row.opportunity_type || 'Other',
+          location: [row.is_remote ? 'Remote' : null, row.location].filter(Boolean).join(' · ') || 'Location not specified',
+          skills: (row.opportunity_skills ?? []).map((link: any) => link.skills?.name).filter(Boolean),
+          reward: 'Not listed',
+          rewardType: 'Check provider details',
+          status: row.deadline && new Date(row.deadline) < new Date() ? 'Deadline passed' : 'Published',
+          applicationUrl: row.application_url,
+          description: row.description,
+          eligibility: row.eligibility_notes || 'No additional eligibility notes provided.',
+          initials: (row.organizations?.name || 'TB').slice(0, 1).toUpperCase(),
+          tone: 'green',
+        }))
+        setLiveOpportunities(mapped)
+      }
+      setOpportunitiesLoading(false)
+    }
+    void loadOpportunities()
+    return () => { active = false }
+  }, [])
+
+  const filtered = useMemo(() => liveOpportunities.filter((item) => {
     const matchesQuery = `${item.title} ${item.company} ${item.skills.join(' ')}`.toLowerCase().includes(query.toLowerCase())
     const matchesCategory = category === 'All categories' || item.category === category
     return matchesQuery && matchesCategory
-  }), [query, category])
+  }), [liveOpportunities, query, category])
 
   const pageTitle = active === 'Overview' ? 'Overview' : active
 
@@ -160,7 +203,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
           {active !== 'Overview' && <div className="notice-banner"><Sparkles size={17}/><span><strong>{active}</strong> workspace view is being prepared. Explore the overview and opportunity directory in this MVP foundation.</span></div>}
 
           <section className="metric-grid">
-            <Metric label="Opportunities tracked" value="03" change="Demo dataset" icon={<BriefcaseBusiness size={18}/>} />
+            <Metric label="Opportunities tracked" value={String(liveOpportunities.length).padStart(2, "0")} change="Published listings" icon={<BriefcaseBusiness size={18}/>} />
             <Metric label="Talent profiles" value="00" change="No candidates added" icon={<Users size={18}/>} />
             <Metric label="Potential matches" value="02" change="Illustrative scores" icon={<Sparkles size={18}/>} />
             <Metric label="Verified outcomes" value="00" change="No confirmed outcomes" icon={<ShieldCheck size={18}/>} />
@@ -174,10 +217,10 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
                 <label className="select-filter"><Filter size={15}/><select value={category} onChange={(e) => setCategory(e.target.value)}><option>All categories</option><option>Software</option><option>Creative</option></select></label>
               </div>
               <div className="opportunity-list">
-                {(showAll ? filtered : filtered.slice(0, 3)).map((item) => <OpportunityCard key={item.id} item={item}/>)}
-                {filtered.length === 0 && <div className="empty-state">No opportunities match that search. Try another keyword or category.</div>}
+                {opportunitiesLoading && <div className="empty-state">Loading published opportunities…</div>}{opportunitiesError && <div className="opportunity-error">Could not load opportunities: {opportunitiesError}</div>}{!opportunitiesLoading && !opportunitiesError && (showAll ? filtered : filtered.slice(0, 3)).map((item) => <OpportunityCard key={item.id} item={item}/>)}
+                {!opportunitiesLoading && !opportunitiesError && filtered.length === 0 && <div className="empty-state">No published opportunities yet. New listings will appear here when an organization publishes them.</div>}
               </div>
-              <div className="dataset-note"><ShieldCheck size={14}/> Demo data for interface testing. Confirm live availability, location rules and reward terms with each provider.</div>
+              <div className="dataset-note"><ShieldCheck size={14}/> Listings are loaded from TalentBridge. Always verify eligibility and application terms with the provider.</div>
             </div>
 
             <div className="right-column">
@@ -213,8 +256,8 @@ function Metric({ label, value, change, icon }: { label: string; value: string; 
 function OpportunityCard({ item }: { item: Opportunity }) {
   return <article className="opportunity-card">
     <div className={`company-avatar ${item.tone}`}>{item.initials}</div>
-    <div className="opportunity-main"><div className="opportunity-title-row"><h3>{item.title}</h3><span className="match-pill">{item.match}% match</span></div><div className="company-line">{item.company}<span>·</span>{item.category}<span>·</span>{item.location}</div><div className="skill-tags">{item.skills.map(skill => <span key={skill}>{skill}</span>)}</div><div className="opportunity-meta"><span className="opportunity-status"><span/> {item.status}</span><span className="reward-label">{item.reward} <small>{item.rewardType}</small></span></div></div>
-    <button className="card-arrow" aria-label={`View ${item.title}`}><ArrowUpRight size={17}/></button>
+    <div className="opportunity-main"><div className="opportunity-title-row"><h3>{item.title}</h3></div><div className="company-line">{item.company}<span>·</span>{item.category}<span>·</span>{item.location}</div><div className="skill-tags">{item.skills.map(skill => <span key={skill}>{skill}</span>)}</div><div className="opportunity-meta"><span className="opportunity-status"><span/> {item.status}</span><span className="reward-label">{item.reward} <small>{item.rewardType}</small></span></div></div>
+    {item.applicationUrl && <a className="card-arrow" aria-label={`Open application for ${item.title}`} href={item.applicationUrl} target="_blank" rel="noreferrer"><ArrowUpRight size={17}/></a>}
   </article>
 }
 
