@@ -12,6 +12,7 @@ import TalentDiscovery from './components/TalentDiscovery'
 import IntroductionsScreen from './components/IntroductionsScreen'
 import NotificationsBell from './components/NotificationsBell'
 import AdminVerificationScreen from './components/AdminVerificationScreen'
+import ApplyToOpportunity from './components/ApplyToOpportunity'
 import {
   Activity, ArrowDownRight, ArrowRight, ArrowUpRight, BriefcaseBusiness,
   Building2, CheckCircle2, ChevronDown, CircleHelp, Command, Compass, FileText,
@@ -288,11 +289,11 @@ function Metric({ label, value, change, icon }: { label: string; value: string; 
   return <div className="metric-card"><div className="metric-top"><span>{label}</span><div className="metric-icon">{icon}</div></div><div className="metric-bottom"><strong>{value}</strong><span>{change}</span></div><div className="metric-decoration"><ArrowDownRight size={37}/></div></div>
 }
 
-function OpportunityCard({ item }: { item: Opportunity }) {
+function OpportunityCard({ item, userId }: { item: Opportunity; userId: string }) {
   return <article className="opportunity-card">
     <div className={`company-avatar ${item.tone}`}>{item.initials}</div>
     <div className="opportunity-main"><div className="opportunity-title-row"><h3>{item.title}</h3></div><div className="company-line">{item.company}<span>·</span>{item.category}<span>·</span>{item.location}</div><p className="opportunity-description">{item.description}</p><p className="opportunity-eligibility">{item.eligibility}</p><div className="skill-tags">{item.skills.map(skill => <span key={skill}>{skill}</span>)}</div><div className="opportunity-meta"><span className="opportunity-status"><span/> {item.status}</span><span className="reward-label">{item.reward} <small>{item.rewardType}</small></span></div></div>
-    {item.applicationUrl && <a className="card-arrow" aria-label={`Open application for ${item.title}`} href={item.applicationUrl} target="_blank" rel="noreferrer"><ArrowUpRight size={17}/></a>}
+    <div className="opportunity-card-actions"><ApplyToOpportunity opportunityId={item.id} userId={userId} title={item.title}/>{item.applicationUrl && <a className="card-arrow" aria-label={`Open external application for ${item.title}`} href={item.applicationUrl} target="_blank" rel="noreferrer">External application <ArrowUpRight size={15}/></a>}</div>
   </article>
 }
 
