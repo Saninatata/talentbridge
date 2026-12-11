@@ -4,6 +4,7 @@ import type { User } from '@supabase/supabase-js'
 import { supabase } from './lib/supabase'
 import AuthScreen from './components/AuthScreen'
 import ProfileScreen from './components/ProfileScreen'
+import OrganizationWorkspace from './components/OrganizationWorkspace'
 import {
   Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Bell, BriefcaseBusiness,
   Building2, CheckCircle2, ChevronDown, CircleHelp, Command, Compass, FileText,
@@ -170,7 +171,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
         <div className="nav-label nav-label-spaced">MANAGE</div>
         <nav className="main-nav">
           <button className="nav-item" onClick={() => { setEditingProfile(true); setSidebarOpen(false) }}><Users size={18}/><span>My profile</span></button>
-          <button className="nav-item" onClick={() => setActive('Organizations')}><Building2 size={18}/><span>Organizations</span></button>
+          <button className={`nav-item ${active === 'Organizations' ? 'active' : ''}`} onClick={() => { setActive('Organizations'); setSidebarOpen(false) }}><Building2 size={18}/><span>Organizations</span></button>
           <button className="nav-item" onClick={() => setActive('Analytics')}><Activity size={18}/><span>Analytics</span></button>
         </nav>
 
@@ -193,6 +194,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
         </header>
 
         <div className="page-content">
+          {active === 'Organizations' ? <OrganizationWorkspace userId={user.id} /> : <>
           <div className="welcome-row">
             <div><div className="eyebrow"><span className="eyebrow-line"/> MONDAY, YOUR WORKSPACE</div><h1>{active === 'Overview' ? 'Good to see you.' : pageTitle}<span className="title-period">.</span></h1><p className="page-subtitle">Your talent and opportunity intelligence, all in one place.</p></div>
             <button className="primary-button" onClick={() => setActive('Opportunities')}><Plus size={17}/> Explore opportunities</button>
@@ -241,6 +243,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
             <div className="panel readiness-panel"><div className="panel-heading compact"><div><div className="section-kicker">GET STARTED</div><h2>Workspace readiness</h2></div><span className="readiness-count">1 / 4</span></div><div className="readiness-progress"><span/></div><div className="readiness-item done"><CheckCircle2 size={17}/><span>Create your workspace</span><strong>Done</strong></div><div className="readiness-item"><span className="readiness-circle"/> <span>Connect your data source</span><small>Next</small></div><div className="readiness-item"><span className="readiness-circle"/> <span>Add your first talent profile</span></div><div className="readiness-item"><span className="readiness-circle"/> <span>Review your first match</span></div></div>
           </section>
           <footer className="footer"><span>© 2026 TalentBridge</span><span>Built for better talent connections.</span><span><span className="footer-dot"/> Demo environment</span></footer>
+          </>}
         </div>
       </main>
     </div>
