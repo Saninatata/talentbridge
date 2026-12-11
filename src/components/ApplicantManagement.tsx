@@ -153,7 +153,7 @@ export default function ApplicantManagement({ userId }: { userId: string }) {
         : <div className="applicant-list">
           {visible.map(item => {
             const candidate = item.candidate
-            const draft = drafts[item.id] || { stage: item.employer_stage, notes: item.employer_notes || '' }
+            const draft = drafts[item.id] || { stage: item.employer_stage, notes: '' }
             const name = candidate?.full_name?.trim() || 'TalentBridge candidate'
             const skills = (candidate?.talent_skills || []).map(link => link.skills?.name).filter(Boolean) as string[]
             return <article className="applicant-card" key={item.id}>
