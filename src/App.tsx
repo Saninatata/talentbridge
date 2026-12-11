@@ -71,10 +71,10 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
     let active = true
     async function checkProfile() {
       if (!supabase) { setProfileReady(true); return }
-      const { data, error } = await supabase.from('profiles').select('id').eq('id', user.id).maybeSingle()
+      const { data, error } = await supabase.from('profiles').select('id,headline,bio,location,portfolio_url,github_url,linkedin_url').eq('id', user.id).maybeSingle()
       if (!active) return
       if (error) console.error('Could not load profile:', error.message)
-      setHasProfile(Boolean(data))
+      setHasProfile(Boolean(data && (data.headline || data.bio || data.location || data.portfolio_url || data.github_url || data.linkedin_url)))
       setProfileReady(true)
     }
     void checkProfile()
