@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowUpRight, CalendarDays, Plus, RefreshCw, Save, Trash2 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
+import NativeApplicationsPanel from './NativeApplicationsPanel'
 
 type TrackerItem = {
   id: string
@@ -110,6 +111,7 @@ export default function ApplicationsScreen({ userId }: { userId: string }) {
   }
 
   return <div className="page-content applications-page">
+    <NativeApplicationsPanel userId={userId} />
     <div className="welcome-row">
       <div><div className="eyebrow"><span className="eyebrow-line"/> YOUR OPPORTUNITY PIPELINE</div><h1>Applications tracker<span className="title-period">.</span></h1><p className="page-subtitle">Keep saved opportunities, application progress and follow-up notes together.</p></div>
       <button className="outline-button" onClick={() => setRefresh(value => value + 1)} disabled={loading}><RefreshCw size={14}/> Refresh</button>
