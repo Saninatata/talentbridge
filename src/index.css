@@ -384,3 +384,12 @@
 .applicant-disclaimer{font-size:9px;line-height:1.6;color:#9a9e95;margin:14px 0}
 @media(max-width:900px){.applicant-card{grid-template-columns:1fr}.applicant-review{padding:14px 0 0;border-left:0;border-top:1px solid #eff0ec}.applicant-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.applicant-toolbar{grid-template-columns:1fr}.applicant-list-panel{padding:14px}.applicant-card{padding:13px}.applicant-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.applicant-name-row{align-items:flex-start;flex-direction:column;gap:6px}}
+
+
+/* Sidebar: allow the full navigation to scroll independently */
+.sidebar{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d8ddd4 transparent}
+.sidebar>*{flex-shrink:0}
+.sidebar-bottom{flex-shrink:0}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-thumb{background:#d8ddd4;border-radius:8px}
+.sidebar::-webkit-scrollbar-track{background:transparent}
