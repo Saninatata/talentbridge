@@ -313,3 +313,11 @@
 .notifications-error{margin:10px;padding:9px;border-radius:6px;background:#fbf3f1;color:#9b625a;font-size:9px}
 .notifications-popover>footer{padding:10px 15px;border-top:1px solid #eff0eb;color:#a0a39a;font-size:8px}
 @media(max-width:520px){.notifications-popover{right:-48px}}
+
+
+.verification-form{width:100%;padding:15px 0 4px;border-top:1px solid #eff0ec;margin-top:12px}
+.verification-form label{display:grid;gap:6px;font-size:10px;font-weight:600;color:#62695d}
+.verification-form input,.verification-form textarea{width:100%;border:1px solid #e5e8e1;border-radius:7px;padding:10px 11px;font:10px 'DM Sans',sans-serif;color:#42483e;outline-color:#9aa991}
+.managed-status.verified,.managed-status.approved{background:#edf3e9;color:#55734c}
+.managed-status.pending{background:#f6f2e9;color:#92794d}
+.managed-status.rejected{background:#f5eeee;color:#936c68}
