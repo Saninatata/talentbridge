@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowUpRight, Compass, LoaderCircle, Search, ShieldCheck, SlidersHorizontal, Users } from 'lucide-react'
+import { ArrowUpRight, Compass, LoaderCircle, Search, Send, ShieldCheck, SlidersHorizontal, Users } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
 type TalentProfile = {
@@ -20,6 +20,10 @@ export default function TalentDiscovery({ userId }: { userId: string }) {
   const [error, setError] = useState('')
   const [query, setQuery] = useState('')
   const [location, setLocation] = useState('')
+  const [requestingId, setRequestingId] = useState('')
+  const [requestMessage, setRequestMessage] = useState('')
+  const [sending, setSending] = useState(false)
+  const [feedback, setFeedback] = useState('')
 
   useEffect(() => {
     let active = true
@@ -44,6 +48,15 @@ export default function TalentDiscovery({ userId }: { userId: string }) {
     return () => { active = false }
   }, [userId])
 
+  async function sendIntroduction(profileId: string) {
+    if (!supabase) return
+    setSending(true); setFeedback('')
+    const { error: insertError } = await supabase.from('referrals').insert({ referrer_id: userId, referred_profile_id: profileId, status: 'pending', notes: requestMessage.trim() || null })
+    if (insertError) setFeedback(insertError.message)
+    else { setFeedback('Introduction request sent. The recipient can accept or decline it.'); setRequestingId(''); setRequestMessage('') }
+    setSending(false)
+  }
+
   const locations = useMemo(() => Array.from(new Set(profiles.map(profile => profile.location?.trim()).filter((value): value is string => Boolean(value)))).sort(), [profiles])
   const filtered = useMemo(() => profiles.filter(profile => {
     const skills = profile.talent_skills.map(link => link.skills?.name ?? '').join(' ')
@@ -66,6 +79,7 @@ export default function TalentDiscovery({ userId }: { userId: string }) {
 
       <div className="talent-privacy-note"><ShieldCheck size={17}/><p><strong>Privacy by choice.</strong> Only profiles set to Discoverable appear here. Private profiles remain hidden. Contact details and email addresses are not displayed.</p></div>
 
+      {feedback && <div className="application-feedback success">{feedback}</div>}
       <div className="talent-search-panel">
         <label className="talent-search-input"><Search size={17}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search names, skills, experience or keywords…" /></label>
         <label className="talent-location-filter"><SlidersHorizontal size={15}/><select value={location} onChange={event => setLocation(event.target.value)}><option value="">All locations</option>{locations.map(item => <option key={item} value={item}>{item}</option>)}</select></label>
@@ -88,6 +102,9 @@ export default function TalentDiscovery({ userId }: { userId: string }) {
             {profile.location && <p className="talent-location">{profile.location}</p>}
             <p className="talent-bio">{profile.bio || 'This member has not added a biography yet.'}</p>
             <div className="talent-skill-tags">{skills.length ? skills.map(skill => <span key={skill}>{skill}</span>) : <small>No skills listed</small>}</div>
+            <div className="talent-connect-area">
+              {requestingId === profile.id ? <div className="talent-request-form"><textarea rows={2} maxLength={500} value={requestMessage} onChange={event => setRequestMessage(event.target.value)} placeholder="Add a short introduction message (optional)…"/><div><button className="talent-request-cancel" onClick={() => { setRequestingId(""); setRequestMessage("") }}>Cancel</button><button className="talent-request-send" disabled={sending} onClick={() => void sendIntroduction(profile.id)}><Send size={13}/>{sending ? "Sending…" : "Send request"}</button></div></div> : <button className="talent-request-button" onClick={() => { setRequestingId(profile.id); setFeedback("") }}><Send size={13}/> Request introduction</button>}
+            </div>
             <div className="talent-card-links">
               {profile.portfolio_url && <a href={profile.portfolio_url} target="_blank" rel="noreferrer">Portfolio <ArrowUpRight size={13}/></a>}
               {profile.github_url && <a href={profile.github_url} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={13}/></a>}
