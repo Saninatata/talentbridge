@@ -15,9 +15,9 @@ type Profile = {
   visibility: 'private' | 'discoverable'
 }
 
-type Props = { userId: string; email?: string; onSaved: (profile: Profile) => void; onCancel?: () => void }
+type Props = { userId: string; email?: string; onSaved: (profile: Profile) => void; onCancel?: () => void; onSignOut: () => void }
 
-export default function ProfileScreen({ userId, email, onSaved, onCancel }: Props) {
+export default function ProfileScreen({ userId, email, onSaved, onCancel, onSignOut }: Props) {
   const [fullName, setFullName] = useState('')
   const [headline, setHeadline] = useState('')
   const [bio, setBio] = useState('')
@@ -109,7 +109,7 @@ export default function ProfileScreen({ userId, email, onSaved, onCancel }: Prop
     <main className="profile-page">
       <div className="profile-page-top">
         {onCancel && <button className="profile-back" type="button" onClick={onCancel}><ArrowLeft size={15}/> Back to workspace</button>}
-        <span className="profile-step">TALENTBRIDGE / YOUR PROFILE</span>
+        <div className="profile-top-actions"><span className="profile-step">TALENTBRIDGE / YOUR PROFILE</span><button className="profile-signout" type="button" onClick={onSignOut}>Sign out</button></div>
       </div>
       <section className="profile-card">
         <div className="profile-heading"><span className="profile-kicker">YOUR PROFESSIONAL IDENTITY</span><h1>{fullName ? 'Your talent profile.' : 'Let’s build your profile.'}</h1><p>Share the skills and experience you want to be known for. You can update this information at any time.</p></div>
