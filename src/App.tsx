@@ -7,6 +7,7 @@ import ProfileScreen from './components/ProfileScreen'
 import OrganizationWorkspace from './components/OrganizationWorkspace'
 import MatchingScreen from './components/MatchingScreen'
 import ApplicationsScreen from './components/ApplicationsScreen'
+import ApplicantManagement from './components/ApplicantManagement'
 import TalentDiscovery from './components/TalentDiscovery'
 import IntroductionsScreen from './components/IntroductionsScreen'
 import NotificationsBell from './components/NotificationsBell'
@@ -42,6 +43,7 @@ const navItems = [
   { label: 'Introductions', icon: FileText },
   { label: 'AI matching', icon: Sparkles },
   { label: 'Applications', icon: FileText },
+  { label: 'Applicants', icon: Users },
 ]
 
 function App() {
@@ -215,7 +217,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
         </header>
 
         <div className="page-content">
-          {active === 'Admin verification' && isPlatformAdmin ? <AdminVerificationScreen /> : active === 'Organizations' ? <OrganizationWorkspace userId={user.id} /> : active === 'Introductions' ? <IntroductionsScreen userId={user.id} initialThreadId={initialThreadId} onInitialThreadOpened={() => setInitialThreadId(null)} /> : active === 'Talent pool' ? <TalentDiscovery userId={user.id} /> : active === 'AI matching' ? <MatchingScreen userId={user.id} /> : active === 'Applications' ? <ApplicationsScreen userId={user.id} /> : <>
+          {active === 'Admin verification' && isPlatformAdmin ? <AdminVerificationScreen /> : active === 'Organizations' ? <OrganizationWorkspace userId={user.id} /> : active === 'Introductions' ? <IntroductionsScreen userId={user.id} initialThreadId={initialThreadId} onInitialThreadOpened={() => setInitialThreadId(null)} /> : active === 'Talent pool' ? <TalentDiscovery userId={user.id} /> : active === 'AI matching' ? <MatchingScreen userId={user.id} /> : active === 'Applications' ? <ApplicationsScreen userId={user.id} /> : active === 'Applicants' ? <ApplicantManagement userId={user.id} /> : <>
           <div className="welcome-row">
             <div><div className="eyebrow"><span className="eyebrow-line"/> MONDAY, YOUR WORKSPACE</div><h1>{active === 'Overview' ? 'Good to see you.' : pageTitle}<span className="title-period">.</span></h1><p className="page-subtitle">Your talent and opportunity intelligence, all in one place.</p></div>
             <button className="primary-button" onClick={() => setActive('Opportunities')}><Plus size={17}/> Explore opportunities</button>
