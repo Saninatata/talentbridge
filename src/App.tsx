@@ -81,9 +81,6 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
     return () => { active = false }
   }, [user.id])
 
-  if (!profileReady) return <div className="auth-loading">Preparing your workspace…</div>
-  if (!hasProfile || editingProfile) return <ProfileScreen userId={user.id} email={user.email} onSaved={() => { setHasProfile(true); setEditingProfile(false) }} onCancel={hasProfile ? () => setEditingProfile(false) : undefined} />
-
   const [active, setActive] = useState('Overview')
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('All categories')
@@ -97,6 +94,9 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
   }), [query, category])
 
   const pageTitle = active === 'Overview' ? 'Overview' : active
+
+  if (!profileReady) return <div className="auth-loading">Preparing your workspace…</div>
+  if (!hasProfile || editingProfile) return <ProfileScreen userId={user.id} email={user.email} onSaved={() => { setHasProfile(true); setEditingProfile(false) }} onCancel={hasProfile ? () => setEditingProfile(false) : undefined } />
 
   return (
     <div className="app-shell">
