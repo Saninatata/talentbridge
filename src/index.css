@@ -350,3 +350,37 @@
 .admin-empty strong{font:700 13px Manrope,sans-serif;color:#4a5045}
 .admin-empty span{font-size:10px}
 @media(max-width:650px){.admin-request-card{padding:15px}.admin-evidence-grid{grid-template-columns:1fr}.admin-request-heading{align-items:flex-start}.admin-review-controls>div button{flex:1;justify-content:center}}
+
+
+/* Employer applicant management */
+.applicant-page{padding:4px 0 32px}
+.applicant-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.applicant-list-panel{margin-top:18px;padding:20px}
+.applicant-list-heading{margin-bottom:15px}
+.applicant-toolbar{display:grid;grid-template-columns:minmax(180px,1fr) minmax(170px,.7fr) minmax(140px,.55fr);gap:9px;margin:0 0 15px}
+.applicant-toolbar>select,.applicant-search{height:38px;border:1px solid #e8eae4;border-radius:7px;background:#fff;color:#686e62;padding:0 10px;font-size:10px;min-width:0}
+.applicant-search{display:flex;align-items:center;gap:8px;color:#999e94}
+.applicant-search input{width:100%;border:0;outline:0;background:transparent;font:10px 'DM Sans',sans-serif;color:#444a40}
+.applicant-search input::placeholder{color:#a4a89f}
+.applicant-list{display:grid;gap:11px}
+.applicant-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(240px,.9fr);gap:20px;padding:17px;border:1px solid #e9ebe5;border-radius:9px;background:#fff}
+.applicant-card-main{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.applicant-avatar{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:10px;background:#edf0e9;color:#596d51;font:700 12px Manrope,sans-serif}
+.applicant-identity{min-width:0;flex:1}
+.applicant-name-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.applicant-name-row h3{font:700 13px Manrope,sans-serif;color:#383d35;margin:0}
+.applicant-identity>p{font-size:10px;color:#777f71;margin:5px 0}
+.applicant-context{font-size:9px;color:#9a9e95;margin:7px 0 9px}
+.applicant-skills{min-height:0}
+.applicant-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #f0f1ed;margin-top:12px;padding-top:10px}
+.applicant-links a{display:inline-flex;align-items:center;gap:4px;color:#657b5d;text-decoration:none;font-size:9px;font-weight:700}
+.applicant-links span{font-size:8px;color:#a0a39a}
+.applicant-review{display:grid;align-content:start;gap:10px;padding-left:17px;border-left:1px solid #eff0ec}
+.applicant-review label{display:grid;gap:6px;font-size:9px;font-weight:700;color:#858b80}
+.applicant-review select,.applicant-review textarea{width:100%;border:1px solid #e7e9e3;border-radius:6px;background:#fff;padding:9px 10px;color:#555d50;font:10px 'DM Sans',sans-serif;outline-color:#9aa991}
+.applicant-review textarea{resize:vertical;min-height:56px;line-height:1.5}
+.applicant-actions{display:flex;align-items:center;justify-content:space-between}
+.applicant-actions>span{font-size:8px;color:#a1a59c}
+.applicant-disclaimer{font-size:9px;line-height:1.6;color:#9a9e95;margin:14px 0}
+@media(max-width:900px){.applicant-card{grid-template-columns:1fr}.applicant-review{padding:14px 0 0;border-left:0;border-top:1px solid #eff0ec}.applicant-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.applicant-toolbar{grid-template-columns:1fr}.applicant-list-panel{padding:14px}.applicant-card{padding:13px}.applicant-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.applicant-name-row{align-items:flex-start;flex-direction:column;gap:6px}}
