@@ -147,3 +147,39 @@
 .match-eligibility{font-size:9px;line-height:1.6;color:#858a80;margin:10px 0 0}
 .match-eligibility strong{color:#626a5c}
 @media(max-width:650px){.matching-page{padding:22px 0}.match-summary-grid{grid-template-columns:1fr}.match-summary-grid .metric-card{min-height:86px}.match-results-panel{padding:16px}.match-skill-groups{grid-template-columns:1fr}.match-result-top h3{font-size:12px}}
+
+
+.applications-page{padding-top:34px}
+.application-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:19px 0}
+.application-metrics .metric-card{min-height:104px}
+.application-add-panel,.application-list-panel{padding:21px;margin:17px 0}
+.application-add-row{display:flex;gap:10px;margin-top:17px}
+.application-add-row select,.application-list-heading>select,.application-edit-grid select,.application-edit-grid input,.application-edit-grid textarea{min-width:0;border:1px solid #e3e7df;border-radius:7px;background:#fff;color:#42483e;padding:10px 11px;font:400 10px 'DM Sans',sans-serif;outline:none}
+.application-add-row select{flex:1;height:40px}
+.application-add-row button{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.application-hint,.application-disclaimer{font-size:9px;color:#92978d;line-height:1.6;margin:10px 0 0}
+.application-feedback{padding:11px 13px;border-radius:7px;margin:12px 0;font-size:10px;line-height:1.5}
+.application-feedback.success{background:#eef4eb;color:#4d6b45;border:1px solid #dce8d6}
+.application-feedback.error{background:#fbefed;color:#9a4c40;border:1px solid #f3d9d4}
+.application-list-heading{align-items:flex-end}
+.application-list-heading>select{height:35px;min-width:135px}
+.application-record-list{display:grid;margin-top:13px}
+.application-record{padding:19px 0;border-top:1px solid #eff0ec}
+.application-record-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.application-company{font-size:9px;color:#8d9288}
+.application-record-top h3{font:700 14px Manrope,sans-serif;color:#353a32;margin:6px 0 0}
+.application-status{padding:5px 8px;border-radius:5px;background:#f1f2ee;color:#777d70;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.application-status.status-applied,.application-status.status-screening{background:#edf3e9;color:#58734f}
+.application-status.status-interview,.application-status.status-offered{background:#edf0f7;color:#5e6887}
+.application-status.status-rejected,.application-status.status-withdrawn{background:#f5eeee;color:#936c68}
+.application-edit-grid{display:grid;grid-template-columns:180px 180px 1fr;gap:12px;margin-top:16px}
+.application-edit-grid>label{display:grid;gap:6px;color:#646b5f;font-size:9px;font-weight:700}
+.application-edit-grid select,.application-edit-grid input{height:36px;width:100%}
+.application-edit-grid textarea{width:100%;resize:vertical;line-height:1.5}
+.application-record-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;font-size:9px;color:#969a91}
+.application-record-actions>div{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.application-record-actions button,.application-record-actions a{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;padding:4px 0;color:#627458;text-decoration:none;font:700 9px 'DM Sans',sans-serif}
+.application-record-actions .application-remove{color:#a07168}
+.application-record-actions button:disabled{opacity:.5;cursor:wait}
+@media(max-width:700px){.applications-page{padding:22px 0}.application-metrics{grid-template-columns:1fr}.application-metrics .metric-card{min-height:85px}.application-add-panel,.application-list-panel{padding:16px}.application-add-row{flex-direction:column}.application-add-row button{justify-content:center;min-height:39px}.application-list-heading{align-items:flex-start;flex-direction:column}.application-edit-grid{grid-template-columns:1fr 1fr}.application-notes-field{grid-column:1/-1}.application-record-actions{align-items:flex-start;flex-direction:column}.application-record-actions>div{gap:12px}}
+@media(max-width:430px){.application-edit-grid{grid-template-columns:1fr}.application-notes-field{grid-column:auto}}
