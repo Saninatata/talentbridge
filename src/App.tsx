@@ -252,7 +252,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
                 <label className="select-filter"><Filter size={15}/><select value={category} onChange={(e) => setCategory(e.target.value)}><option>All categories</option><option>job</option><option>internship</option><option>freelance</option><option>contract</option><option>scholarship</option></select></label>
               </div>
               <div className="opportunity-list">
-                {opportunitiesLoading && <div className="empty-state">Loading published opportunities…</div>}{opportunitiesError && <div className="opportunity-error">Could not load opportunities: {opportunitiesError}</div>}{!opportunitiesLoading && !opportunitiesError && (showAll ? filtered : filtered.slice(0, 3)).map((item) => <OpportunityCard key={item.id} item={item}/>)}
+                {opportunitiesLoading && <div className="empty-state">Loading published opportunities…</div>}{opportunitiesError && <div className="opportunity-error">Could not load opportunities: {opportunitiesError}</div>}{!opportunitiesLoading && !opportunitiesError && (showAll ? filtered : filtered.slice(0, 3)).map((item) => <OpportunityCard key={item.id} item={item} userId={user.id}/>)}
                 {!opportunitiesLoading && !opportunitiesError && filtered.length === 0 && <div className="empty-state">No published opportunities yet. New listings will appear here when an organization publishes them.</div>}
               </div>
               <div className="dataset-note"><ShieldCheck size={14}/> Listings are loaded from TalentBridge. Always verify eligibility and application terms with the provider.</div>
