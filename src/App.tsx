@@ -88,6 +88,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
   }, [user.id])
 
   const [active, setActive] = useState('Overview')
+  const [initialThreadId, setInitialThreadId] = useState<string | null>(null)
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('All categories')
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -194,13 +195,13 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
           <div className="breadcrumbs"><span>Workspace</span><span className="crumb-slash">/</span><strong>{pageTitle}</strong></div>
           <div className="topbar-actions">
             <div className="system-status"><span className="status-dot"/><span>System operational</span></div>
-            <NotificationsBell userId={user.id} onOpenIntroductions={() => setActive('Introductions')} />
+            <NotificationsBell userId={user.id} onOpenIntroductions={(referralId) => { setInitialThreadId(referralId ?? null); setActive('Introductions') }} />
             <div className="top-avatar">{(user.user_metadata?.full_name || user.email || "TB").slice(0, 2).toUpperCase()}</div>
           </div>
         </header>
 
         <div className="page-content">
-          {active === 'Organizations' ? <OrganizationWorkspace userId={user.id} /> : active === 'Introductions' ? <IntroductionsScreen userId={user.id} /> : active === 'Talent pool' ? <TalentDiscovery userId={user.id} /> : active === 'AI matching' ? <MatchingScreen userId={user.id} /> : active === 'Applications' ? <ApplicationsScreen userId={user.id} /> : <>
+          {active === 'Organizations' ? <OrganizationWorkspace userId={user.id} /> : active === 'Introductions' ? <IntroductionsScreen userId={user.id} initialThreadId={initialThreadId} onInitialThreadOpened={() => setInitialThreadId(null)} /> : active === 'Talent pool' ? <TalentDiscovery userId={user.id} /> : active === 'AI matching' ? <MatchingScreen userId={user.id} /> : active === 'Applications' ? <ApplicationsScreen userId={user.id} /> : <>
           <div className="welcome-row">
             <div><div className="eyebrow"><span className="eyebrow-line"/> MONDAY, YOUR WORKSPACE</div><h1>{active === 'Overview' ? 'Good to see you.' : pageTitle}<span className="title-period">.</span></h1><p className="page-subtitle">Your talent and opportunity intelligence, all in one place.</p></div>
             <button className="primary-button" onClick={() => setActive('Opportunities')}><Plus size={17}/> Explore opportunities</button>
