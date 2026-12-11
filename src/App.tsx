@@ -11,7 +11,7 @@ import TalentDiscovery from './components/TalentDiscovery'
 import IntroductionsScreen from './components/IntroductionsScreen'
 import NotificationsBell from './components/NotificationsBell'
 import {
-  Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Bell, BriefcaseBusiness,
+  Activity, ArrowDownRight, ArrowRight, ArrowUpRight, BriefcaseBusiness,
   Building2, CheckCircle2, ChevronDown, CircleHelp, Command, Compass, FileText,
   Filter, LayoutDashboard, Menu, MoreHorizontal, Plus, Search, Settings,
   ShieldCheck, Sparkles, Users, X, Zap
