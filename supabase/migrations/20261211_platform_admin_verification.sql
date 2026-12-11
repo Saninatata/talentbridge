@@ -25,6 +25,13 @@ $$;
 revoke all on function public.is_platform_admin() from public, anon;
 grant execute on function public.is_platform_admin() to authenticated;
 
+drop policy if exists "Platform admins view organizations"
+on public.organizations;
+create policy "Platform admins view organizations"
+on public.organizations
+for select to authenticated
+using ((select public.is_platform_admin()));
+
 drop policy if exists "Platform admins view all verification requests"
 on public.organization_verification_requests;
 create policy "Platform admins view all verification requests"
