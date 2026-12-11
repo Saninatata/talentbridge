@@ -38,3 +38,34 @@
 .auth-spinner{animation:auth-spin 1s linear infinite}
 @keyframes auth-spin{to{transform:rotate(360deg)}}
 @media(max-width:760px){.auth-shell{grid-template-columns:1fr;padding:12px}.auth-card{padding:24px 10px}.auth-brand{margin-bottom:48px}.auth-side{display:none}}
+
+
+.profile-page{min-height:100vh;background:#f7f7f5;padding:34px 20px 60px;color:#252821}
+.profile-page-top{max-width:850px;margin:0 auto 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.profile-back{border:0;background:transparent;color:#64735c;display:flex;align-items:center;gap:7px;font-size:11px;padding:5px 0}
+.profile-step,.profile-kicker{font-size:9px;letter-spacing:1.4px;font-weight:700;color:#89927f}
+.profile-card{max-width:850px;margin:auto;background:#fff;border:1px solid #e8eae4;border-radius:12px;padding:30px}
+.profile-heading h1{font:700 29px Manrope,sans-serif;letter-spacing:-1px;margin:9px 0 7px}
+.profile-heading p{font-size:11px;line-height:1.7;color:#8d9188;max-width:570px;margin:0}
+.profile-form{margin-top:27px}
+.profile-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.profile-form-grid>label,.profile-field{display:grid;gap:7px;font-size:10px;font-weight:700;color:#565b51;min-width:0}
+.profile-form-grid input,.profile-form-grid textarea,.profile-visibility select{width:100%;min-width:0;border:1px solid #e4e7df;border-radius:7px;background:#fff;padding:0 11px;height:40px;color:#34382f;font:400 11px 'DM Sans',sans-serif;outline:none}
+.profile-form-grid textarea{height:auto;padding:10px 11px;resize:vertical;line-height:1.6}
+.profile-form-grid input:focus,.profile-form-grid textarea:focus{border-color:#84977a;box-shadow:0 0 0 3px #84977a18}
+.profile-form-grid input:disabled{background:#f6f7f4;color:#9a9d94}
+.profile-span{grid-column:1/-1}
+.profile-label{display:flex;justify-content:space-between}.profile-label small{font-weight:500;color:#9a9d94}
+.profile-skill-entry{display:flex;gap:7px}.profile-skill-entry input{flex:1}.profile-skill-entry button{width:40px;border:1px solid #e4e7df;border-radius:7px;background:#f8f9f6;color:#607557;display:grid;place-items:center}
+.profile-skill-list{display:flex;gap:6px;flex-wrap:wrap}.profile-skill-list>span{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:5px;background:#f0f3ed;color:#56694f;font-size:9px;font-weight:600}.profile-skill-list button{border:0;background:transparent;color:#788671;padding:0;display:grid;place-items:center}
+.profile-visibility{display:flex;align-items:center;justify-content:space-between;gap:15px;border:1px solid #eceee8;background:#fafbf9;border-radius:8px;padding:13px;margin-top:22px}
+.profile-visibility strong{font-size:10px}.profile-visibility p{font-size:9px;line-height:1.5;color:#92968d;margin:4px 0 0;max-width:520px}.profile-visibility select{width:auto;min-width:125px;height:34px}
+.profile-error{margin-top:15px;padding:10px 12px;border-radius:7px;background:#fbefed;color:#9a4c40;font-size:10px;line-height:1.5}
+.profile-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #eff0ec;margin-top:23px;padding-top:18px}
+.profile-actions>span{display:flex;align-items:center;gap:6px;color:#8a9183;font-size:9px}
+.profile-actions>span svg{color:#7a916e}
+.profile-actions button{border:0;border-radius:7px;background:#293c2d;color:white;padding:11px 17px;font-size:10px;font-weight:700;display:flex;align-items:center;gap:7px}
+.profile-actions button:disabled{opacity:.65;cursor:wait}
+.profile-loading{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:9px;background:#f7f7f5;color:#68765f;font-size:11px}
+.profile-loading svg{animation:auth-spin 1s linear infinite}
+@media(max-width:600px){.profile-page{padding:20px 12px 35px}.profile-card{padding:20px 15px}.profile-form-grid{grid-template-columns:1fr}.profile-span{grid-column:auto}.profile-heading h1{font-size:25px}.profile-visibility{align-items:flex-start;flex-direction:column}.profile-visibility select{width:100%}.profile-actions{align-items:stretch;flex-direction:column}.profile-actions button{justify-content:center}.profile-step{font-size:8px}}
