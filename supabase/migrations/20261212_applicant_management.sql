@@ -103,3 +103,36 @@ drop trigger if exists applications_guard_review_fields on public.applications;
 create trigger applications_guard_review_fields
 before update on public.applications
 for each row execute function public.guard_application_review_fields();
+
+
+-- An application is an explicit signal that the candidate is sharing their
+-- profile with the organization handling that opportunity.
+drop policy if exists "Employers view profiles of applicants" on public.profiles;
+create policy "Employers view profiles of applicants"
+on public.profiles for select to authenticated
+using (
+  exists (
+    select 1
+    from public.applications a
+    join public.opportunities o on o.id = a.opportunity_id
+    left join public.organizations org on org.id = o.organization_id
+    where a.profile_id = profiles.id
+      and a.status <> 'saved'
+      and (o.created_by = (select auth.uid()) or org.owner_id = (select auth.uid()))
+  )
+);
+
+drop policy if exists "Employers view skills of applicants" on public.talent_skills;
+create policy "Employers view skills of applicants"
+on public.talent_skills for select to authenticated
+using (
+  exists (
+    select 1
+    from public.applications a
+    join public.opportunities o on o.id = a.opportunity_id
+    left join public.organizations org on org.id = o.organization_id
+    where a.profile_id = talent_skills.profile_id
+      and a.status <> 'saved'
+      and (o.created_by = (select auth.uid()) or org.owner_id = (select auth.uid()))
+  )
+);
