@@ -393,3 +393,15 @@
 .sidebar::-webkit-scrollbar{width:5px}
 .sidebar::-webkit-scrollbar-thumb{background:#d8ddd4;border-radius:8px}
 .sidebar::-webkit-scrollbar-track{background:transparent}
+
+
+/* Private résumé upload and review controls */
+.resume-upload-field{display:grid;gap:8px;margin-top:12px;padding:12px;border:1px dashed #dfe4da;border-radius:7px;background:#fafbf8;color:#697363;font-size:10px}
+.resume-upload-field>span{display:flex;align-items:center;gap:7px;font-weight:700}
+.resume-upload-field input{width:100%;font:10px 'DM Sans',sans-serif;color:#777f71}
+.resume-selected{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:7px;padding:8px 10px;border-radius:6px;background:#f0f4ed;color:#5b7053;font-size:9px;overflow-wrap:anywhere}
+.resume-selected button{display:grid;place-items:center;border:0;background:transparent;color:#77836f}
+.resume-download{display:inline-flex;align-items:center}
+.resume-download a,.resume-download button{display:inline-flex;align-items:center;gap:5px;border:1px solid #e2e8dd;border-radius:5px;background:#f5f8f2;color:#58734f;padding:6px 8px;text-decoration:none;font:700 9px 'DM Sans',sans-serif}
+.resume-download button:disabled{opacity:.55;cursor:wait}
+.resume-download small{margin-left:6px;color:#a06b62;font-size:8px}
