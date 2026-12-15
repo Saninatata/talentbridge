@@ -17,7 +17,7 @@ export default function NativeApplicationsPanel({ userId }: { userId: string }) 
       if (!supabase) { setError('Database is not configured.'); setLoading(false); return }
       setLoading(true); setError('')
       const { data,error:loadError } = await supabase.from('opportunity_submissions')
-        .select('id,status,cover_letter,resume_path,submitted_at,opportunities!inner(title,organizations(name)))
+        .select('id,status,cover_letter,resume_path,submitted_at,opportunities!inner(title,organizations(name))')
         .eq('candidate_id',userId).order('submitted_at',{ascending:false})
       if (!active) return
       if (loadError) setError(loadError.message)
