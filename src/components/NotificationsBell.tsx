@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase'
 type NotificationItem = {
   id: string
   referral_id: string | null
+  opportunity_submission_id: string | null
   type: string
   title: string
   body: string
@@ -12,7 +13,11 @@ type NotificationItem = {
   created_at: string
 }
 
-export default function NotificationsBell({ userId, onOpenIntroductions }: { userId: string; onOpenIntroductions: (referralId?: string | null) => void }) {
+export default function NotificationsBell({ userId, onOpenIntroductions, onOpenApplications }: {
+  userId: string
+  onOpenIntroductions: (referralId?: string | null) => void
+  onOpenApplications: (destination: 'Applications' | 'Applicants') => void
+}) {
   const [items, setItems] = useState<NotificationItem[]>([])
   const [loading, setLoading] = useState(true)
   const [open, setOpen] = useState(false)
@@ -23,7 +28,7 @@ export default function NotificationsBell({ userId, onOpenIntroductions }: { use
     if (!supabase) { setError('Notifications are unavailable.'); setLoading(false); return }
     const { data, error: queryError } = await supabase
       .from('notifications')
-      .select('id,referral_id,type,title,body,read_at,created_at')
+      .select('id,referral_id,opportunity_submission_id,type,title,body,read_at,created_at')
       .order('created_at', { ascending: false })
       .limit(30)
     if (queryError) setError(queryError.message)
@@ -49,7 +54,11 @@ export default function NotificationsBell({ userId, onOpenIntroductions }: { use
       setItems(current => current.map(entry => entry.id === item.id ? { ...entry, read_at: now } : entry))
     }
     setOpen(false)
-    onOpenIntroductions(item.type === 'message_received' ? item.referral_id : null)
+    if (item.type.startsWith('application_')) {
+      onOpenApplications(item.type === 'application_received' ? 'Applicants' : 'Applications')
+    } else {
+      onOpenIntroductions(item.referral_id)
+    }
   }
 
   async function markAllRead() {
@@ -70,7 +79,7 @@ export default function NotificationsBell({ userId, onOpenIntroductions }: { use
       <section className="notifications-popover" aria-label="Notifications panel">
         <header><div><strong>Notifications</strong><span>{unread} unread</span></div><button onClick={() => void markAllRead()} disabled={!unread}><CheckCheck size={14}/> Mark all read</button></header>
         {error && <p className="notifications-error">{error}</p>}
-        {loading ? <div className="notifications-state"><LoaderCircle size={16} className="auth-spinner"/> Loading…</div> : items.length === 0 ? <div className="notifications-state">You're all caught up. New messages and introduction updates will appear here.</div> : <div className="notifications-list">{items.map(item => <button key={item.id} className={'notification-item ' + (!item.read_at ? 'unread' : '')} onClick={() => void markRead(item)}><span className="notification-item-dot"/><span><strong>{item.title}</strong><small>{item.body}</small><time>{new Date(item.created_at).toLocaleString()}</time></span></button>)}</div>}
+        {loading ? <div className="notifications-state"><LoaderCircle size={16} className="auth-spinner"/> Loading…</div> : items.length === 0 ? <div className="notifications-state">You're all caught up. New messages, application updates and introductions will appear here.</div> : <div className="notifications-list">{items.map(item => <button key={item.id} className={'notification-item ' + (!item.read_at ? 'unread' : '')} onClick={() => void markRead(item)}><span className="notification-item-dot"/><span><strong>{item.title}</strong><small>{item.body}</small><time>{new Date(item.created_at).toLocaleString()}</time></span></button>)}</div>}
         <footer>Notifications are private to your account.</footer>
       </section>
     </>}
