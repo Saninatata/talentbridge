@@ -445,3 +445,33 @@
 .apply-submit:disabled{opacity:.65;cursor:wait}
 .apply-modal-footnote{margin:13px 0 0;text-align:center;color:#a0a49b;font-size:9px}
 @media(max-width:600px){.apply-modal-backdrop{padding:12px;align-items:end}.apply-modal{max-height:92vh;border-radius:15px 15px 10px 10px;padding:22px 18px 17px}.apply-modal-intro h2{font-size:21px}.apply-modal-footer{flex-direction:column-reverse}.apply-modal-footer button{width:100%}}
+
+/* Password recovery and candidate application actions */
+.auth-link-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px auto 0;
+  padding: 6px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--accent, #4d725e);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.auth-link-button:hover { text-decoration: underline; }
+.application-record-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.withdraw-application-button {
+  color: #9b3d3d;
+  border-color: rgba(155, 61, 61, .25);
+}
+.withdraw-application-button:disabled { opacity: .6; cursor: wait; }
