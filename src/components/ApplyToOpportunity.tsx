@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Send, CheckCircle2, FileText, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Send, CheckCircle2, FileText, X, UploadCloud, ShieldCheck } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
 type Props = { opportunityId: string; userId: string; title: string }
@@ -11,6 +11,8 @@ export default function ApplyToOpportunity({ opportunityId, userId, title }: Pro
   const [loading, setLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState('')
+  const fileInput = useRef<HTMLInputElement>(null)
+
   useEffect(() => {
     let active = true
     async function check() {
@@ -21,6 +23,15 @@ export default function ApplyToOpportunity({ opportunityId, userId, title }: Pro
     void check()
     return () => { active = false }
   }, [opportunityId, userId])
+
+  useEffect(() => {
+    if (!open) return
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !loading) setOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [open, loading])
 
   function chooseResume(file?: File) {
     setError('')
@@ -60,19 +71,40 @@ export default function ApplyToOpportunity({ opportunityId, userId, title }: Pro
   }
 
   return <div className="native-apply">
-    {submitted ? <span className="native-apply-done"><CheckCircle2 size={15}/> Applied</span> : <button className="outline-button" onClick={() => setOpen(v => !v)}>Apply on TalentBridge</button>}
-    {open && <div className="native-apply-panel">
-      <strong>Apply for {title}</strong>
-      <p>Your TalentBridge profile will be shared with the opportunity creator. Add an optional cover letter and PDF résumé.</p>
-      <textarea rows={4} maxLength={3000} value={letter} onChange={e => setLetter(e.target.value)} placeholder="Introduce yourself and explain your interest…"/>
-      <small>{letter.length}/3000 characters</small>
-      <label className="resume-upload-field">
-        <span><FileText size={16}/> Résumé (PDF, up to 5 MB)</span>
-        <input type="file" accept="application/pdf,.pdf" onChange={e => chooseResume(e.target.files?.[0])}/>
-      </label>
-      {resume && <div className="resume-selected"><span>{resume.name} · {(resume.size / 1024 / 1024).toFixed(2)} MB</span><button type="button" onClick={() => setResume(null)} aria-label="Remove résumé"><X size={14}/></button></div>}
-      {error && <p className="application-feedback error">{error}</p>}
-      <div className="native-apply-actions"><button className="outline-button" onClick={() => setOpen(false)}>Cancel</button><button className="primary-button" disabled={loading} onClick={() => void submit()}><Send size={14}/>{loading ? 'Submitting…' : 'Submit application'}</button></div>
+    {submitted
+      ? <span className="native-apply-done"><CheckCircle2 size={15}/> Application submitted</span>
+      : <button className="outline-button native-apply-trigger" onClick={() => setOpen(true)}>Apply on TalentBridge <Send size={13}/></button>}
+    {open && <div className="apply-modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget && !loading) setOpen(false) }}>
+      <section className="apply-modal" role="dialog" aria-modal="true" aria-labelledby="apply-modal-title">
+        <header className="apply-modal-header">
+          <div className="apply-modal-icon"><FileText size={19}/></div>
+          <button className="apply-modal-close" type="button" onClick={() => setOpen(false)} disabled={loading} aria-label="Close application"><X size={18}/></button>
+        </header>
+        <div className="apply-modal-intro">
+          <span className="section-kicker">TALENTBRIDGE APPLICATION</span>
+          <h2 id="apply-modal-title">Apply for this opportunity</h2>
+          <p className="apply-modal-role">{title}</p>
+          <p className="apply-modal-description">Introduce yourself and share the information the opportunity creator needs to review your application.</p>
+        </div>
+        <div className="apply-profile-notice"><ShieldCheck size={17}/><span>Your TalentBridge profile will be shared with the opportunity creator when you submit.</span></div>
+        <label className="apply-field-label" htmlFor="application-cover-letter">Cover letter <span>Optional</span></label>
+        <textarea id="application-cover-letter" className="apply-cover-letter" rows={5} maxLength={3000} value={letter} onChange={e => setLetter(e.target.value)} placeholder="Briefly introduce yourself and explain why this opportunity interests you."/>
+        <div className="apply-character-count">{letter.length} / 3,000 characters</div>
+        <div className="apply-resume-heading"><span className="apply-field-label">Résumé</span><span>Optional · PDF · Max 5 MB</span></div>
+        <input ref={fileInput} className="apply-file-input" type="file" accept="application/pdf,.pdf" onChange={e => chooseResume(e.target.files?.[0])}/>
+        <button className={`apply-upload-zone ${resume ? 'has-file' : ''}`} type="button" onClick={() => fileInput.current?.click()}>
+          <span className="apply-upload-icon"><UploadCloud size={19}/></span>
+          <span className="apply-upload-copy"><strong>{resume ? resume.name : 'Choose a résumé to upload'}</strong><small>{resume ? `${(resume.size / 1024 / 1024).toFixed(2)} MB · PDF document` : 'PDF format only. Your document stays private.'}</small></span>
+          <span className="apply-upload-action">{resume ? 'Change' : 'Browse'}</span>
+        </button>
+        {resume && <button className="apply-remove-file" type="button" onClick={() => { setResume(null); if (fileInput.current) fileInput.current.value = '' }}><X size={13}/> Remove file</button>}
+        {error && <p className="application-feedback error">{error}</p>}
+        <footer className="apply-modal-footer">
+          <button className="outline-button apply-cancel" type="button" onClick={() => setOpen(false)} disabled={loading}>Cancel</button>
+          <button className="primary-button apply-submit" type="button" disabled={loading} onClick={() => void submit()}><Send size={14}/>{loading ? 'Submitting application…' : 'Submit application'}</button>
+        </footer>
+        <p className="apply-modal-footnote">You can review your application status from the Applications section.</p>
+      </section>
     </div>}
   </div>
 }
