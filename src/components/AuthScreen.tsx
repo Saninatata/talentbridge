@@ -3,8 +3,10 @@ import type { FormEvent } from 'react'
 import { ArrowRight, Command, Eye, EyeOff, LoaderCircle } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
-export default function AuthScreen() {
-  const [mode, setMode] = useState<'login' | 'signup'>('signup')
+type AuthScreenProps = { recoveryMode?: boolean; onPasswordUpdated?: () => void }
+
+export default function AuthScreen({ recoveryMode = false, onPasswordUpdated }: AuthScreenProps) {
+  const [mode, setMode] = useState<'login' | 'signup' | 'reset'>('signup')
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -23,7 +25,20 @@ export default function AuthScreen() {
     }
     setBusy(true)
     try {
-      if (mode === 'signup') {
+      if (recoveryMode) {
+        const { error: updateError } = await supabase.auth.updateUser({ password })
+        if (updateError) throw updateError
+        await supabase.auth.signOut()
+        setMessage('Your password has been updated. You can now sign in with your new password.')
+        onPasswordUpdated?.()
+        setMode('login')
+        setPassword('')
+      } else if (mode === 'reset') {
+        const redirectTo = `${window.location.origin}${import.meta.env.BASE_URL}?reset-password=1`
+        const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, { redirectTo })
+        if (resetError) throw resetError
+        setMessage('If an account exists for that email, a password reset link has been sent. Check your inbox.')
+      } else if (mode === 'signup') {
         const { data, error: signUpError } = await supabase.auth.signUp({
           email,
           password,
@@ -50,20 +65,25 @@ export default function AuthScreen() {
     }
   }
 
+  const title = recoveryMode ? 'Choose a new password.' : mode === 'reset' ? 'Reset your password.' : mode === 'signup' ? 'Create your account.' : 'Welcome back.'
+  const description = recoveryMode ? 'Set a new password for your TalentBridge account.' : mode === 'reset' ? 'Enter your account email and we will send you a secure reset link.' : mode === 'signup' ? 'Build your talent profile and discover relevant opportunities.' : 'Sign in to continue to your TalentBridge workspace.'
+
   return (
     <main className="auth-shell">
       <section className="auth-card">
         <div className="auth-brand"><span className="auth-brand-mark"><Command size={20}/></span><span><strong>talentbridge</strong><small>INTELLIGENCE PLATFORM</small></span></div>
-        <div className="auth-intro"><span className="auth-kicker">YOUR NEXT CONNECTION STARTS HERE</span><h1>{mode === 'signup' ? 'Create your account.' : 'Welcome back.'}</h1><p>{mode === 'signup' ? 'Build your talent profile and discover relevant opportunities.' : 'Sign in to continue to your TalentBridge workspace.'}</p></div>
-        <div className="auth-tabs"><button type="button" className={mode === 'signup' ? 'selected' : ''} onClick={() => { setMode('signup'); setError(''); setMessage('') }}>Create account</button><button type="button" className={mode === 'login' ? 'selected' : ''} onClick={() => { setMode('login'); setError(''); setMessage('') }}>Sign in</button></div>
+        <div className="auth-intro"><span className="auth-kicker">YOUR NEXT CONNECTION STARTS HERE</span><h1>{title}</h1><p>{description}</p></div>
+        {!recoveryMode && <div className="auth-tabs"><button type="button" className={mode === 'signup' ? 'selected' : ''} onClick={() => { setMode('signup'); setError(''); setMessage('') }}>Create account</button><button type="button" className={mode === 'login' ? 'selected' : ''} onClick={() => { setMode('login'); setError(''); setMessage('') }}>Sign in</button></div>}
         <form className="auth-form" onSubmit={handleSubmit}>
-          {mode === 'signup' && <label>Full name<input autoComplete="name" value={fullName} onChange={e => setFullName(e.target.value)} placeholder="Your name" required maxLength={100}/></label>}
-          <label>Email address<input type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" required/></label>
-          <label>Password<span className="password-field"><input type={showPassword ? 'text' : 'password'} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} value={password} onChange={e => setPassword(e.target.value)} placeholder="At least 8 characters" minLength={8} required/><button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(!showPassword)}>{showPassword ? <EyeOff size={16}/> : <Eye size={16}/>}</button></span></label>
+          {!recoveryMode && mode === 'signup' && <label>Full name<input autoComplete="name" value={fullName} onChange={e => setFullName(e.target.value)} placeholder="Your name" required maxLength={100}/></label>}
+          <label>Email address<input type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" required disabled={recoveryMode}/></label>
+          {(recoveryMode || mode === 'signup' || mode === 'login') && <label>{recoveryMode ? 'New password' : 'Password'}<span className="password-field"><input type={showPassword ? 'text' : 'password'} autoComplete={recoveryMode || mode === 'signup' ? 'new-password' : 'current-password'} value={password} onChange={e => setPassword(e.target.value)} placeholder="At least 8 characters" minLength={8} required/><button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(!showPassword)}>{showPassword ? <EyeOff size={16}/> : <Eye size={16}/>}</button></span></label>}
           {error && <div className="auth-message error" role="alert">{error}</div>}
           {message && <div className="auth-message success" role="status">{message}</div>}
-          <button className="auth-submit" type="submit" disabled={busy}>{busy ? <><LoaderCircle className="auth-spinner" size={16}/> Please wait…</> : <>{mode === 'signup' ? 'Create account' : 'Sign in'} <ArrowRight size={16}/></>}</button>
+          <button className="auth-submit" type="submit" disabled={busy}>{busy ? <><LoaderCircle className="auth-spinner" size={16}/> Please wait…</> : <>{recoveryMode ? 'Update password' : mode === 'reset' ? 'Send reset link' : mode === 'signup' ? 'Create account' : 'Sign in'} <ArrowRight size={16}/></>}</button>
         </form>
+        {!recoveryMode && mode === 'login' && <button type="button" className="auth-link-button" onClick={() => { setMode('reset'); setError(''); setMessage('') }}>Forgot password?</button>}
+        {!recoveryMode && mode === 'reset' && <button type="button" className="auth-link-button" onClick={() => { setMode('login'); setError(''); setMessage('') }}>Back to sign in</button>}
         <p className="auth-footnote">Your profile starts private. You control what information becomes discoverable.</p>
       </section>
       <aside className="auth-side"><div className="auth-side-copy"><span>BETTER SIGNAL. BETTER CONNECTIONS.</span><h2>Make your skills<br/>easier to discover.</h2><p>Bring your experience, skills and opportunities into one considered workspace.</p></div><div className="auth-side-bottom">TALENTBRIDGE <span>© 2026</span></div></aside>
