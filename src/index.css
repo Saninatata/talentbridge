@@ -405,3 +405,43 @@
 .resume-download a,.resume-download button{display:inline-flex;align-items:center;gap:5px;border:1px solid #e2e8dd;border-radius:5px;background:#f5f8f2;color:#58734f;padding:6px 8px;text-decoration:none;font:700 9px 'DM Sans',sans-serif}
 .resume-download button:disabled{opacity:.55;cursor:wait}
 .resume-download small{margin-left:6px;color:#a06b62;font-size:8px}
+
+/* Focused application dialog */
+.native-apply{display:flex;align-items:center;justify-content:flex-end;min-width:0}
+.native-apply-trigger{height:34px;padding:0 11px;white-space:nowrap;font-size:9px}
+.native-apply-done{display:inline-flex;align-items:center;gap:6px;color:#58734f;font-size:10px;font-weight:700;white-space:nowrap}
+.apply-modal-backdrop{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:rgba(24,29,24,.48);backdrop-filter:blur(3px);overflow-y:auto}
+.apply-modal{width:min(100%,560px);max-height:min(90vh,820px);overflow-y:auto;background:#fff;border:1px solid #e8eae4;border-radius:16px;padding:27px 30px 22px;box-shadow:0 24px 80px rgba(19,29,20,.22);color:#30352e}
+.apply-modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:21px}
+.apply-modal-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#edf2e9;color:#58734f}
+.apply-modal-close{width:34px;height:34px;border:0;border-radius:8px;background:#f6f7f4;color:#777e73;display:grid;place-items:center}
+.apply-modal-close:hover{background:#ecefe9}
+.apply-modal-intro .section-kicker{color:#78866e;font-size:9px}
+.apply-modal-intro h2{font:700 23px Manrope,sans-serif;letter-spacing:-.8px;margin:8px 0 6px;color:#252a24}
+.apply-modal-role{font-size:12px;font-weight:700;color:#53694c;margin:0}
+.apply-modal-description{font-size:11px;line-height:1.65;color:#858b80;margin:11px 0 17px}
+.apply-profile-notice{display:flex;align-items:flex-start;gap:9px;padding:11px 12px;border:1px solid #e5ebdf;border-radius:8px;background:#f7f9f5;color:#63765a;font-size:10px;line-height:1.55;margin-bottom:20px}
+.apply-profile-notice svg{flex:0 0 auto}
+.apply-field-label{display:flex;align-items:center;gap:8px;color:#42483e;font-size:10px;font-weight:700}
+.apply-field-label>span{font-size:9px;font-weight:500;color:#a0a49a}
+.apply-cover-letter{display:block;width:100%;min-height:120px;margin-top:8px;padding:12px 13px;resize:vertical;border:1px solid #e3e6df;border-radius:8px;background:#fff;color:#343a32;font:400 11px/1.6 'DM Sans',sans-serif;outline:none}
+.apply-cover-letter:focus{border-color:#8b9c81;box-shadow:0 0 0 3px #82957919}
+.apply-cover-letter::placeholder{color:#adb1a8}
+.apply-character-count{text-align:right;margin-top:5px;color:#a0a49b;font-size:9px}
+.apply-resume-heading{display:flex;justify-content:space-between;align-items:center;margin-top:20px;margin-bottom:8px}
+.apply-resume-heading>span:last-child{font-size:9px;color:#9a9f95}
+.apply-file-input{display:none}
+.apply-upload-zone{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:13px;border:1px dashed #d7dfd1;border-radius:9px;background:#fafbf9;color:#66735e}
+.apply-upload-zone:hover,.apply-upload-zone.has-file{background:#f4f7f1;border-color:#9aaa8e}
+.apply-upload-icon{width:35px;height:35px;flex:0 0 35px;border-radius:8px;background:#edf2e9;display:grid;place-items:center}
+.apply-upload-copy{display:grid;gap:4px;min-width:0;flex:1}
+.apply-upload-copy strong{font-size:10px;color:#4d5c47;overflow-wrap:anywhere}
+.apply-upload-copy small{font-size:9px;color:#969d90}
+.apply-upload-action{font-size:9px;font-weight:700;color:#58734f}
+.apply-remove-file{display:flex;align-items:center;gap:4px;margin-top:7px;border:0;background:none;color:#9a6b63;font-size:9px;padding:3px}
+.apply-modal-footer{display:flex;justify-content:flex-end;gap:9px;margin-top:23px;padding-top:17px;border-top:1px solid #eff0ec}
+.apply-cancel{height:40px;padding:0 16px}
+.apply-submit{height:40px;padding:0 17px;font-size:10px}
+.apply-submit:disabled{opacity:.65;cursor:wait}
+.apply-modal-footnote{margin:13px 0 0;text-align:center;color:#a0a49b;font-size:9px}
+@media(max-width:600px){.apply-modal-backdrop{padding:12px;align-items:end}.apply-modal{max-height:92vh;border-radius:15px 15px 10px 10px;padding:22px 18px 17px}.apply-modal-intro h2{font-size:21px}.apply-modal-footer{flex-direction:column-reverse}.apply-modal-footer button{width:100%}}
