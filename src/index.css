@@ -475,3 +475,17 @@
   border-color: rgba(155, 61, 61, .25);
 }
 .withdraw-application-button:disabled { opacity: .6; cursor: wait; }
+
+/* Unified applications workspace */
+.applications-page>.welcome-row{margin-bottom:20px}
+.application-view-switch{display:flex;align-items:center;gap:6px;padding:5px;background:#f0f2ed;border:1px solid #e8ebe4;border-radius:9px;width:max-content;max-width:100%;margin:0 0 18px}
+.application-view-switch button{display:flex;align-items:center;gap:9px;border:0;background:transparent;border-radius:6px;padding:9px 13px;color:#777d72;font:600 10px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.application-view-switch button.active{background:#fff;color:#304431;box-shadow:0 1px 4px rgba(25,35,25,.08)}
+.application-view-switch button span{display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:5px;background:#edf1e9;color:#64775c;font-size:9px}
+.applications-page .native-submissions-panel{padding:19px 20px}
+.applications-page .application-record{padding:16px 0}
+.applications-page .application-record-top h3{font-size:14px}
+.applications-page .native-submission-letter{max-width:760px;line-height:1.6}
+.applications-page .application-record-actions{margin-top:11px}
+.applications-page .application-metrics{margin-bottom:15px}
+@media(max-width:600px){.application-view-switch{width:100%}.application-view-switch button{flex:1;justify-content:center;padding:9px 7px;font-size:9px}.applications-page .native-submissions-panel{padding:15px 12px}.applications-page .application-record-top{gap:10px;align-items:flex-start}.applications-page .application-record-top h3{font-size:13px}}
