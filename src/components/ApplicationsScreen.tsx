@@ -33,6 +33,7 @@ export default function ApplicationsScreen({ userId }: { userId: string }) {
   const [notice, setNotice] = useState('')
   const [refresh, setRefresh] = useState(0)
   const [filter, setFilter] = useState('all')
+  const [view, setView] = useState<'direct' | 'tracker'>('direct')
   const [drafts, setDrafts] = useState<Record<string, { status: string; notes: string; appliedAt: string }>>({})
 
   useEffect(() => {
@@ -111,12 +112,16 @@ export default function ApplicationsScreen({ userId }: { userId: string }) {
   }
 
   return <div className="page-content applications-page">
-    <NativeApplicationsPanel userId={userId} />
     <div className="welcome-row">
-      <div><div className="eyebrow"><span className="eyebrow-line"/> YOUR OPPORTUNITY PIPELINE</div><h1>Applications tracker<span className="title-period">.</span></h1><p className="page-subtitle">Keep saved opportunities, application progress and follow-up notes together.</p></div>
-      <button className="outline-button" onClick={() => setRefresh(value => value + 1)} disabled={loading}><RefreshCw size={14}/> Refresh</button>
+      <div><div className="eyebrow"><span className="eyebrow-line"/> YOUR APPLICATIONS</div><h1>Applications<span className="title-period">.</span></h1><p className="page-subtitle">Manage direct submissions and track saved opportunities in one workspace.</p></div>
     </div>
 
+    <div className="application-view-switch" role="tablist" aria-label="Application views">
+      <button role="tab" aria-selected={view === 'direct'} className={view === 'direct' ? 'active' : ''} onClick={() => setView('direct')}>Direct applications <span>{items.filter(item => item.status !== 'withdrawn').length}</span></button>
+      <button role="tab" aria-selected={view === 'tracker'} className={view === 'tracker' ? 'active' : ''} onClick={() => setView('tracker')}>Saved & external tracker <span>{items.length}</span></button>
+    </div>
+    {view === 'direct' && <NativeApplicationsPanel userId={userId} />}
+    {view === 'tracker' && <>
     <div className="application-metrics">
       <div className="metric-card"><div className="metric-top"><span>Tracked opportunities</span><CalendarDays size={17}/></div><div className="metric-bottom"><strong>{counts.total}</strong><span>Saved in your workspace</span></div></div>
       <div className="metric-card"><div className="metric-top"><span>In progress</span><CalendarDays size={17}/></div><div className="metric-bottom"><strong>{counts.active}</strong><span>Marked as applied</span></div></div>
@@ -160,5 +165,6 @@ export default function ApplicationsScreen({ userId }: { userId: string }) {
       </div>}
     </section>
     <p className="application-disclaimer">You control only your own status: saved, applied or withdrawn. The organization controls review stages and hiring decisions. TalentBridge does not submit applications to external providers.</p>
+    </>}
   </div>
 }
