@@ -51,14 +51,17 @@ export default function ApplyToOpportunity({ opportunityId, userId, title }: Pro
     if (!supabase) return
     setLoading(true); setError('')
     let resumePath: string | null = null
+    let failedStage = 'application record creation'
     try {
       if (resume) {
+        failedStage = 'résumé upload'
         resumePath = `${userId}/${opportunityId}/${crypto.randomUUID()}.pdf`
         const { error: uploadError } = await supabase.storage.from('application-resumes').upload(resumePath, resume, {
           contentType: 'application/pdf', upsert: false
         })
         if (uploadError) throw uploadError
       }
+      failedStage = 'application record creation'
       const { error: insertError } = await supabase.from('opportunity_submissions').insert({
         opportunity_id: opportunityId, candidate_id: userId, cover_letter: letter.trim(), resume_path: resumePath
       })
@@ -66,7 +69,12 @@ export default function ApplyToOpportunity({ opportunityId, userId, title }: Pro
       setSubmitted(true); setOpen(false); setLetter(''); setResume(null)
     } catch (err) {
       if (resumePath) await supabase.storage.from('application-resumes').remove([resumePath])
-      setError(err instanceof Error ? err.message : 'Could not submit your application. Please try again.')
+      const detail = err && typeof err === 'object' && 'message' in err
+        ? String((err as { message: unknown }).message)
+        : err instanceof Error ? err.message : String(err)
+      const code = err && typeof err === 'object' && 'code' in err
+        ? ` (code: ${String((err as { code: unknown }).code)})` : ''
+      setError(`Failed during ${failedStage}: ${detail || 'Unknown error'}${code}`)
     } finally { setLoading(false) }
   }
 
