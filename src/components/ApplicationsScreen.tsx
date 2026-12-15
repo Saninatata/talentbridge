@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowUpRight, CalendarDays, Plus, RefreshCw, Save, Trash2 } from 'lucide-react'
+import { ArrowUpRight, CalendarDays, Plus, Save, Trash2 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import NativeApplicationsPanel from './NativeApplicationsPanel'
 
@@ -117,8 +117,8 @@ export default function ApplicationsScreen({ userId }: { userId: string }) {
     </div>
 
     <div className="application-view-switch" role="tablist" aria-label="Application views">
-      <button role="tab" aria-selected={view === 'direct'} className={view === 'direct' ? 'active' : ''} onClick={() => setView('direct')}>Direct applications <span>{items.filter(item => item.status !== 'withdrawn').length}</span></button>
-      <button role="tab" aria-selected={view === 'tracker'} className={view === 'tracker' ? 'active' : ''} onClick={() => setView('tracker')}>Saved & external tracker <span>{items.length}</span></button>
+      <button role="tab" aria-selected={view === 'direct'} className={view === 'direct' ? 'active' : ''} onClick={() => setView('direct')}>Direct applications</button>
+      <button role="tab" aria-selected={view === 'tracker'} className={view === 'tracker' ? 'active' : ''} onClick={() => setView('tracker')}>Saved & external tracker</button>
     </div>
     {view === 'direct' && <NativeApplicationsPanel userId={userId} />}
     {view === 'tracker' && <>
