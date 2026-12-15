@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BriefcaseBusiness, Check, ExternalLink, Filter, RefreshCw, Save, Search, Users } from 'lucide-react'
+import ResumeDownload from './ResumeDownload'
 import { supabase } from '../lib/supabase'
 
 type Applicant = {
@@ -7,6 +8,7 @@ type Applicant = {
   status: string
   employer_stage: string
   cover_letter: string
+  resume_path: string | null
   applied_at: string | null
   created_at: string
   candidate: {
@@ -57,6 +59,7 @@ export default function ApplicantManagement({ userId }: { userId: string }) {
           status: row.status,
           employer_stage: row.status || 'received',
           cover_letter: row.cover_letter || '',
+          resume_path: row.resume_path || null,
           applied_at: row.submitted_at,
           created_at: row.submitted_at,
           candidate: row.profiles || null,
@@ -165,6 +168,7 @@ export default function ApplicantManagement({ userId }: { userId: string }) {
                   <div className="applicant-context">{item.opportunity?.title || 'Opportunity'} · {item.opportunity?.organizations?.name || 'Organization'}</div>{item.cover_letter && <blockquote className="applicant-cover-letter">{item.cover_letter}</blockquote>}
                   <div className="talent-skill-tags applicant-skills">{skills.length ? skills.map(skill => <span key={skill}>{skill}</span>) : <small>No skills listed</small>}</div>
                   <div className="applicant-links">
+                    <ResumeDownload path={item.resume_path}/>
                     {candidate?.portfolio_url && <a href={candidate.portfolio_url} target="_blank" rel="noreferrer">Portfolio <ExternalLink size={12}/></a>}
                     {candidate?.linkedin_url && <a href={candidate.linkedin_url} target="_blank" rel="noreferrer">LinkedIn <ExternalLink size={12}/></a>}
                     {candidate?.github_url && <a href={candidate.github_url} target="_blank" rel="noreferrer">GitHub <ExternalLink size={12}/></a>}
@@ -174,7 +178,7 @@ export default function ApplicantManagement({ userId }: { userId: string }) {
               </div>
               <div className="applicant-review">
                 <label>Review stage<select value={draft.stage} onChange={event => updateDraft(item.id, { stage: event.target.value })}>{stages.map(stage => <option key={stage} value={stage}>{stageLabel(stage)}</option>)}</select></label>
-                <p className="applicant-private-note-hint">Candidate profile and submitted cover letter are shown above.</p>
+                <p className="applicant-private-note-hint">Candidate profile, cover letter and résumé are available above.</p>
                 <div className="applicant-actions">
                   <span>Review stage</span>
                   <button className="application-save" onClick={() => void saveReview(item)} disabled={savingId === item.id}><Save size={13}/> Save review</button>
