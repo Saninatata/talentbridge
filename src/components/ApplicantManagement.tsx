@@ -46,7 +46,7 @@ export default function ApplicantManagement({ userId }: { userId: string }) {
       setError('')
       const { data, error: loadError } = await supabase
         .from('opportunity_submissions')
-        .select('id,status,cover_letter,submitted_at,profiles(full_name,headline,location,portfolio_url,linkedin_url,github_url,talent_skills(proficiency,years_experience,skills(name))),opportunities!inner(id,title,organizations(name))')
+        .select('id,status,cover_letter,resume_path,submitted_at,profiles(full_name,headline,location,portfolio_url,linkedin_url,github_url,talent_skills(proficiency,years_experience,skills(name))),opportunities!inner(id,title,organizations(name)))')
         .order('submitted_at', { ascending: false })
 
       if (!active) return
