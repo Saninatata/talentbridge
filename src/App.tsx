@@ -50,6 +50,7 @@ const navItems = [
 function App() {
   const [user, setUser] = useState<User | null>(null)
   const [authReady, setAuthReady] = useState(false)
+  const [passwordRecovery, setPasswordRecovery] = useState(false)
 
   useEffect(() => {
     if (!supabase) { setAuthReady(true); return }
@@ -57,7 +58,8 @@ function App() {
       setUser(data.session?.user ?? null)
       setAuthReady(true)
     })
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') setPasswordRecovery(true)
       setUser(session?.user ?? null)
       setAuthReady(true)
     })
@@ -65,6 +67,7 @@ function App() {
   }, [])
 
   if (!authReady) return <div className="auth-loading">Loading TalentBridge…</div>
+  if (passwordRecovery) return <AuthScreen recoveryMode onPasswordUpdated={() => setPasswordRecovery(false)} />
   if (!user) return <AuthScreen />
   return <Dashboard user={user} onSignOut={() => { void supabase?.auth.signOut() }} />
 }
