@@ -109,7 +109,7 @@ export default function ProfileScreen({ userId, email, onSaved, onCancel, onSign
     <main className="profile-page">
       <div className="profile-page-top">
         {onCancel && <button className="profile-back" type="button" onClick={onCancel}><ArrowLeft size={15}/> Back to workspace</button>}
-        <div className="profile-top-actions"><span className="profile-step">TALENTBRIDGE / YOUR PROFILE</span><button className="profile-signout" type="button" onClick={onSignOut}>Sign out</button></div>
+        <div className="profile-top-actions"><span className="profile-step">VEYRA / YOUR PROFILE</span><button className="profile-signout" type="button" onClick={onSignOut}>Sign out</button></div>
       </div>
       <section className="profile-card">
         <div className="profile-heading"><span className="profile-kicker">YOUR PROFESSIONAL IDENTITY</span><h1>{fullName ? 'Your talent profile.' : 'Let’s build your profile.'}</h1><p>Share the skills and experience you want to be known for. You can update this information at any time.</p></div>
@@ -125,7 +125,7 @@ export default function ProfileScreen({ userId, email, onSaved, onCancel, onSign
             <label>GitHub URL <input type="url" value={githubUrl} onChange={e => setGithubUrl(e.target.value)} placeholder="https://github.com/username"/></label>
             <label className="profile-span">LinkedIn URL <input type="url" value={linkedinUrl} onChange={e => setLinkedinUrl(e.target.value)} placeholder="https://linkedin.com/in/yourname"/></label>
           </div>
-          <div className="profile-visibility"><div><strong>Profile visibility</strong><p>Private profiles are visible only to you. Discoverable profiles can be viewed by signed-in TalentBridge users.</p></div><select value={visibility} onChange={e => setVisibility(e.target.value as 'private' | 'discoverable')}><option value="private">Private</option><option value="discoverable">Discoverable</option></select></div>
+          <div className="profile-visibility"><div><strong>Profile visibility</strong><p>Private profiles are visible only to you. Discoverable profiles can be viewed by signed-in VEYRA members.</p></div><select value={visibility} onChange={e => setVisibility(e.target.value as 'private' | 'discoverable')}><option value="private">Private</option><option value="discoverable">Discoverable</option></select></div>
           {error && <div className="profile-error" role="alert">{error}</div>}
           <div className="profile-actions"><span><Check size={14}/> You control your profile visibility.</span><button type="submit" disabled={saving}>{saving ? <><LoaderCircle className="auth-spinner" size={15}/> Saving…</> : 'Save profile'}</button></div>
         </form>
