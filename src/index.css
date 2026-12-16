@@ -511,3 +511,16 @@
 .settings-actions{display:flex;justify-content:flex-start;margin-top:18px}
 .settings-success{max-width:860px;padding:12px 14px;border:1px solid #dce8da;background:#f3f8f1;border-radius:8px;color:#456744;font-size:13px}
 @media(max-width:600px){.analytics-panel,.settings-panel{padding:16px 13px}.analytics-bar-row{grid-template-columns:95px minmax(50px,1fr) 22px;gap:9px;font-size:11px}.settings-section-heading h2{font-size:15px}}
+
+/* Published opportunities directory */
+.opportunities-workspace .welcome-row{margin-bottom:22px;align-items:flex-end}
+.opportunity-count{font-size:24px;font-weight:700;color:#2f4031;white-space:nowrap}
+.opportunity-count span{font-size:11px;font-weight:500;color:#858c82}
+.opportunities-directory{padding:20px}
+.directory-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.directory-toolbar .search-field{flex:1 1 260px;min-width:200px}
+.directory-sort{display:flex;align-items:center;gap:8px;color:#858b82;font-size:11px}
+.directory-sort select{height:39px;padding:0 10px;border:1px solid #e5e8e1;border-radius:7px;background:#fff;color:#4b554b;font:inherit}
+.opportunities-directory .opportunity-list{display:grid;gap:12px}
+.opportunities-directory .opportunity-card{margin:0}
+@media(max-width:600px){.opportunities-directory{padding:14px 11px}.directory-toolbar{align-items:stretch}.directory-toolbar .search-field{flex-basis:100%}.directory-toolbar .select-filter,.directory-sort{flex:1}.directory-sort select{flex:1;min-width:0}.opportunity-count{font-size:19px}}
