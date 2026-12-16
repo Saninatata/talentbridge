@@ -234,7 +234,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
         </header>
 
         <div className="page-content">
-          {active === 'Admin verification' && isPlatformAdmin ? <AdminVerificationScreen /> : active === 'Organizations' ? <OrganizationWorkspace userId={user.id} /> : active === 'Introductions' ? <IntroductionsScreen userId={user.id} initialThreadId={initialThreadId} onInitialThreadOpened={() => setInitialThreadId(null)} /> : active === 'Talent pool' ? <TalentDiscovery userId={user.id} /> : active === 'AI matching' ? <MatchingScreen userId={user.id} /> : active === 'Applications' ? <ApplicationsScreen userId={user.id} /> : active === 'Applicants' && canManageApplicants ? <ApplicantManagement userId={user.id} /> : active === 'Analytics' ? <AnalyticsScreen userId={user.id} /> : active === 'Settings' ? <SettingsScreen userId={user.id} email={user.email} /> : <>
+          {active === 'Admin verification' && isPlatformAdmin ? <AdminVerificationScreen /> : active === 'Organizations' ? <OrganizationWorkspace userId={user.id} /> : active === 'Introductions' ? <IntroductionsScreen userId={user.id} initialThreadId={initialThreadId} onInitialThreadOpened={() => setInitialThreadId(null)} /> : active === 'Talent pool' ? <TalentDiscovery userId={user.id} /> : active === 'AI matching' ? <MatchingScreen userId={user.id} /> : active === 'Applications' ? <ApplicationsScreen userId={user.id} /> : active === 'Applicants' && canManageApplicants ? <ApplicantManagement userId={user.id} /> : active === 'Analytics' ? <AnalyticsScreen userId={user.id} /> : active === 'Settings' ? <SettingsScreen userId={user.id} email={user.email} /> : active === 'Opportunities' ? <OpportunitiesWorkspace items={liveOpportunities} loading={opportunitiesLoading} error={opportunitiesError} userId={user.id} /> : <>
           <div className="welcome-row">
             <div><div className="eyebrow"><span className="eyebrow-line"/> MONDAY, YOUR WORKSPACE</div><h1>{active === 'Overview' ? 'Good to see you.' : pageTitle}<span className="title-period">.</span></h1><p className="page-subtitle">Your talent and opportunity intelligence, all in one place.</p></div>
             <button className="primary-button" onClick={() => setActive('Opportunities')}><Plus size={17}/> Explore opportunities</button>
@@ -288,6 +288,25 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
       </main>
     </div>
   )
+}
+
+
+function OpportunitiesWorkspace({items,loading,error,userId}:{items:Opportunity[];loading:boolean;error:string;userId:string}) {
+  const [search,setSearch]=useState('')
+  const [type,setType]=useState('All categories')
+  const [sort,setSort]=useState('newest')
+  const filtered=useMemo(()=>items.filter(item=>{
+    const q=search.trim().toLowerCase()
+    return (!q||`${item.title} ${item.company} ${item.description} ${item.skills.join(' ')}`.toLowerCase().includes(q))&&(type==='All categories'||item.category.toLowerCase()===type.toLowerCase())
+  }),[items,search,type])
+  return <div className="page-content opportunities-workspace">
+    <div className="welcome-row"><div><div className="eyebrow">DISCOVER & EXPLORE</div><h1>Opportunities<span className="title-period">.</span></h1><p className="page-subtitle">Browse published roles, projects and programmes from organizations on TalentBridge.</p></div><div className="opportunity-count">{loading?'—':filtered.length} <span>available</span></div></div>
+    <section className="panel opportunities-directory">
+      <div className="directory-toolbar"><div className="search-field"><Search size={16}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search opportunities, skills or organizations…"/></div><label className="select-filter"><Filter size={15}/><select value={type} onChange={e=>setType(e.target.value)}><option>All categories</option><option>job</option><option>internship</option><option>freelance</option><option>contract</option><option>scholarship</option></select></label><label className="directory-sort"><span>Sort</span><select value={sort} onChange={e=>setSort(e.target.value)}><option value="newest">Recently added</option><option value="title">Title A–Z</option></select></label></div>
+      {loading?<div className="empty-state">Loading published opportunities…</div>:error?<div className="opportunity-error">Could not load opportunities: {error}</div>:filtered.length===0?<div className="empty-state">No published opportunities match your search. Try another keyword or category.</div>:<div className="opportunity-list">{(sort==='title'?[...filtered].sort((a,b)=>a.title.localeCompare(b.title)):filtered).map(item=><OpportunityCard key={item.id} item={item} userId={userId}/>)}</div>}
+      <div className="dataset-note"><ShieldCheck size={14}/> Only published listings are shown. Check each provider's eligibility and application terms before applying.</div>
+    </section>
+  </div>
 }
 
 function Metric({ label, value, change, icon }: { label: string; value: string; change: string; icon: ReactNode }) {
