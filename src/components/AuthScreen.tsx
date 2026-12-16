@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowRight, Command, Eye, EyeOff, LoaderCircle } from 'lucide-react'
+import { ArrowRight, Eye, EyeOff, LoaderCircle } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
 type AuthScreenProps = { recoveryMode?: boolean; onPasswordUpdated?: () => void }
@@ -66,12 +66,12 @@ export default function AuthScreen({ recoveryMode = false, onPasswordUpdated }: 
   }
 
   const title = recoveryMode ? 'Choose a new password.' : mode === 'reset' ? 'Reset your password.' : mode === 'signup' ? 'Create your account.' : 'Welcome back.'
-  const description = recoveryMode ? 'Set a new password for your TalentBridge account.' : mode === 'reset' ? 'Enter your account email and we will send you a secure reset link.' : mode === 'signup' ? 'Build your talent profile and discover relevant opportunities.' : 'Sign in to continue to your TalentBridge workspace.'
+  const description = recoveryMode ? 'Set a new password for your VEYRA account.' : mode === 'reset' ? 'Enter your account email and we will send you a secure reset link.' : mode === 'signup' ? 'Build your talent profile and discover relevant opportunities.' : 'Sign in to continue to your VEYRA workspace.'
 
   return (
     <main className="auth-shell">
       <section className="auth-card">
-        <div className="auth-brand"><span className="auth-brand-mark"><Command size={20}/></span><span><strong>talentbridge</strong><small>INTELLIGENCE PLATFORM</small></span></div>
+        <div className="auth-brand"><span className="auth-brand-mark"><svg viewBox="0 0 64 40" aria-hidden="true" focusable="false"><path d="M5 7 C8 3 13 3 17 7 L34 24 C36 26 38 26 40 24 L52 11 C55 8 59 9 61 12 C63 15 62 18 59 21 L45 35 C39 41 31 41 25 35 L5 15 C2 12 2 9 5 7 Z" fill="currentColor"/></svg></span><span><strong>VEYRA</strong><small>WHERE OPPORTUNITY MOVES</small></span></div>
         <div className="auth-intro"><span className="auth-kicker">YOUR NEXT CONNECTION STARTS HERE</span><h1>{title}</h1><p>{description}</p></div>
         {!recoveryMode && <div className="auth-tabs"><button type="button" className={mode === 'signup' ? 'selected' : ''} onClick={() => { setMode('signup'); setError(''); setMessage('') }}>Create account</button><button type="button" className={mode === 'login' ? 'selected' : ''} onClick={() => { setMode('login'); setError(''); setMessage('') }}>Sign in</button></div>}
         <form className="auth-form" onSubmit={handleSubmit}>
@@ -86,7 +86,7 @@ export default function AuthScreen({ recoveryMode = false, onPasswordUpdated }: 
         {!recoveryMode && mode === 'reset' && <button type="button" className="auth-link-button" onClick={() => { setMode('login'); setError(''); setMessage('') }}>Back to sign in</button>}
         <p className="auth-footnote">Your profile starts private. You control what information becomes discoverable.</p>
       </section>
-      <aside className="auth-side"><div className="auth-side-copy"><span>BETTER SIGNAL. BETTER CONNECTIONS.</span><h2>Make your skills<br/>easier to discover.</h2><p>Bring your experience, skills and opportunities into one considered workspace.</p></div><div className="auth-side-bottom">TALENTBRIDGE <span>© 2026</span></div></aside>
+      <aside className="auth-side"><div className="auth-side-copy"><span>BETTER SIGNAL. BETTER CONNECTIONS.</span><h2>Make your skills<br/>easier to discover.</h2><p>Bring your experience, skills and opportunities into one considered workspace.</p></div><div className="auth-side-bottom">VEYRA <span>© 2026</span></div></aside>
     </main>
   )
 }
