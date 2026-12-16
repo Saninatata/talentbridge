@@ -239,7 +239,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
         <div className="page-content">
           {active === 'Admin verification' && isPlatformAdmin ? <AdminVerificationScreen /> : active === 'Organizations' ? <OrganizationWorkspace userId={user.id} /> : active === 'Introductions' ? <IntroductionsScreen userId={user.id} initialThreadId={initialThreadId} onInitialThreadOpened={() => setInitialThreadId(null)} /> : active === 'Talent pool' ? <TalentDiscovery userId={user.id} /> : active === 'AI matching' ? <MatchingScreen userId={user.id} /> : active === 'Applications' ? <ApplicationsScreen userId={user.id} /> : active === 'Applicants' && canManageApplicants ? <ApplicantManagement userId={user.id} /> : active === 'Analytics' ? <AnalyticsScreen userId={user.id} /> : active === 'Settings' ? <SettingsScreen userId={user.id} email={user.email} /> : active === 'Help center' ? <HelpCenterScreen onNavigate={setActive} /> : active === 'Opportunities' ? <OpportunitiesWorkspace items={liveOpportunities} loading={opportunitiesLoading} error={opportunitiesError} userId={user.id} /> : <>
           <div className="welcome-row">
-            <div><div className="eyebrow"><span className="eyebrow-line"/> MONDAY, YOUR WORKSPACE</div><h1>{active === 'Overview' ? 'Good to see you.' : pageTitle}<span className="title-period">.</span></h1><p className="page-subtitle">Your talent and opportunity intelligence, all in one place.</p></div>
+            <div><div className="eyebrow"><span className="eyebrow-line"/> YOUR VEYRA WORKSPACE</div><h1>{active === 'Overview' ? 'Good to see you.' : pageTitle}<span className="title-period">.</span></h1><p className="page-subtitle">Your talent and opportunity intelligence, all in one place.</p></div>
             <button className="primary-button" onClick={() => setActive('Opportunities')}><Plus size={17}/> Explore opportunities</button>
           </div>
 
@@ -247,9 +247,9 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
 
           <section className="metric-grid">
             <Metric label="Opportunities tracked" value={String(liveOpportunities.length).padStart(2, "0")} change="Published listings" icon={<BriefcaseBusiness size={18}/>} />
-            <Metric label="Talent profiles" value="00" change="No candidates added" icon={<Users size={18}/>} />
-            <Metric label="Potential matches" value="02" change="Illustrative scores" icon={<Sparkles size={18}/>} />
-            <Metric label="Verified outcomes" value="00" change="No confirmed outcomes" icon={<ShieldCheck size={18}/>} />
+            <Metric label="Talent profiles" value="Explore" change="Browse visible candidate profiles" icon={<Users size={18}/>} />
+            <Metric label="Potential matches" value="—" change="Calculated when matching data is available" icon={<Sparkles size={18}/>} />
+            <Metric label="Verified outcomes" value="—" change="Outcome tracking is not yet available" icon={<ShieldCheck size={18}/>} />
           </section>
 
           <section className="content-grid">
@@ -268,12 +268,8 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
 
             <div className="right-column">
               <div className="panel match-panel">
-                <div className="panel-heading compact"><div><div className="section-kicker">INTELLIGENCE</div><h2>Matching overview</h2></div><button className="icon-button small-icon" aria-label="More matching options"><MoreHorizontal size={19}/></button></div>
-                <div className="match-visual"><div className="match-ring"><div><strong>78%</strong><span>sample match</span></div></div></div>
-                <h3>Skills alignment snapshot</h3><p className="match-description">A sample profile overlaps with several listed skills. This is not a hiring prediction.</p>
-                <div className="skill-line"><div><span>Python</span><strong>Strong overlap</strong></div><i className="skill-track"><b style={{width:'88%'}}/></i></div>
-                <div className="skill-line"><div><span>AI evaluation</span><strong>Needs evidence</strong></div><i className="skill-track"><b className="track-muted" style={{width:'46%'}}/></i></div>
-                <div className="skill-line"><div><span>Professional experience</span><strong>Not assessed</strong></div><i className="skill-track"><b className="track-muted" style={{width:'28%'}}/></i></div>
+                <div className="panel-heading compact"><div><div className="section-kicker">INTELLIGENCE</div><h2>Skills & matching</h2></div><button className="icon-button small-icon" aria-label="More matching options"><MoreHorizontal size={19}/></button></div>
+                <div className="match-empty-state"><div className="match-empty-symbol"><Sparkles size={22}/></div><h3>Make skills visible. Find relevant connections.</h3><p className="match-description">VEYRA can help you explore candidate skills and opportunity requirements. Matching insights should be based on real profile and listing data, not sample scores.</p></div>
                 <button className="outline-button full-button" onClick={() => setActive('AI matching')}>Explore matching <ArrowRight size={15}/></button>
               </div>
 
@@ -283,7 +279,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
 
           <section className="bottom-grid">
             <div className="panel activity-panel"><div className="panel-heading compact"><div><div className="section-kicker">WORKSPACE</div><h2>Recent activity</h2></div><button className="icon-button small-icon" aria-label="Activity options"><MoreHorizontal size={19}/></button></div><div className="activity-empty"><div className="activity-empty-icon"><Activity size={19}/></div><div><strong>Your activity will appear here</strong><p>As you add talent and track opportunities, this feed will keep you updated.</p></div></div></div>
-            <div className="panel readiness-panel"><div className="panel-heading compact"><div><div className="section-kicker">GET STARTED</div><h2>Workspace readiness</h2></div><span className="readiness-count">1 / 4</span></div><div className="readiness-progress"><span/></div><div className="readiness-item done"><CheckCircle2 size={17}/><span>Create your workspace</span><strong>Done</strong></div><div className="readiness-item"><span className="readiness-circle"/> <span>Connect your data source</span><small>Next</small></div><div className="readiness-item"><span className="readiness-circle"/> <span>Add your first talent profile</span></div><div className="readiness-item"><span className="readiness-circle"/> <span>Review your first match</span></div></div>
+            <div className="panel readiness-panel"><div className="panel-heading compact"><div><div className="section-kicker">GET STARTED</div><h2>Workspace readiness</h2></div><span className="readiness-count">1 / 4</span></div><div className="readiness-progress"><span/></div><div className="readiness-item"><CheckCircle2 size={17}/><span>Complete your profile</span><button onClick={() => setEditingProfile(true)}>Review</button></div><div className="readiness-item"><span className="readiness-circle"/> <span>Explore published opportunities</span><button onClick={() => setActive('Opportunities')}>Explore</button></div><div className="readiness-item"><span className="readiness-circle"/> <span>Build relevant connections</span><button onClick={() => setActive('Talent pool')}>Discover</button></div></div>
           </section>
           <footer className="footer"><span>© 2026 VEYRA</span><span>Built for better talent connections.</span><span><span className="footer-dot"/> Demo environment</span></footer>
           </>}
@@ -309,7 +305,7 @@ function HelpCenterScreen({onNavigate}:{onNavigate:(page:string)=>void}) {
   ]
   const visible=topics.filter(topic=>(topic.title+' '+topic.group+' '+topic.body).toLowerCase().includes(query.toLowerCase()))
   return <div className="help-center-screen">
-    <div className="welcome-row"><div><div className="eyebrow">TALENTBRIDGE SUPPORT</div><h1>Help center<span className="title-period">.</span></h1><p className="page-subtitle">A practical guide to finding opportunities, connecting with talent and managing your workspace.</p></div><button className="outline-button" onClick={()=>onNavigate('Overview')}>Back to overview</button></div>
+    <div className="welcome-row"><div><div className="eyebrow">VEYRA SUPPORT</div><h1>Help center<span className="title-period">.</span></h1><p className="page-subtitle">A practical guide to finding opportunities, connecting with talent and managing your workspace.</p></div><button className="outline-button" onClick={()=>onNavigate('Overview')}>Back to overview</button></div>
     <section className="panel help-center-intro"><div className="section-kicker">START HERE</div><h2>Make the most of VEYRA</h2><p>VEYRA helps candidates present their skills and manage applications, while organizations can publish opportunities and review interested candidates.</p><div className="search-field"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search the help guide…"/></div></section>
     <div className="help-topic-grid">{visible.map(topic=><article className="panel help-topic" key={topic.title}><span className="section-kicker">{topic.group}</span><h3>{topic.title}</h3><p>{topic.body}</p></article>)}</div>
     {visible.length===0&&<div className="empty-state">No guide topics match that search. Try another keyword.</div>}
