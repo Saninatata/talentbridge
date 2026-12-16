@@ -13,6 +13,8 @@ import IntroductionsScreen from './components/IntroductionsScreen'
 import NotificationsBell from './components/NotificationsBell'
 import AdminVerificationScreen from './components/AdminVerificationScreen'
 import ApplyToOpportunity from './components/ApplyToOpportunity'
+import AnalyticsScreen from './components/AnalyticsScreen'
+import SettingsScreen from './components/SettingsScreen'
 import {
   Activity, ArrowDownRight, ArrowRight, ArrowUpRight, BriefcaseBusiness,
   Building2, CheckCircle2, ChevronDown, CircleHelp, Command, Compass, FileText,
@@ -232,7 +234,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
         </header>
 
         <div className="page-content">
-          {active === 'Admin verification' && isPlatformAdmin ? <AdminVerificationScreen /> : active === 'Organizations' ? <OrganizationWorkspace userId={user.id} /> : active === 'Introductions' ? <IntroductionsScreen userId={user.id} initialThreadId={initialThreadId} onInitialThreadOpened={() => setInitialThreadId(null)} /> : active === 'Talent pool' ? <TalentDiscovery userId={user.id} /> : active === 'AI matching' ? <MatchingScreen userId={user.id} /> : active === 'Applications' ? <ApplicationsScreen userId={user.id} /> : active === 'Applicants' && canManageApplicants ? <ApplicantManagement userId={user.id} /> : <>
+          {active === 'Admin verification' && isPlatformAdmin ? <AdminVerificationScreen /> : active === 'Organizations' ? <OrganizationWorkspace userId={user.id} /> : active === 'Introductions' ? <IntroductionsScreen userId={user.id} initialThreadId={initialThreadId} onInitialThreadOpened={() => setInitialThreadId(null)} /> : active === 'Talent pool' ? <TalentDiscovery userId={user.id} /> : active === 'AI matching' ? <MatchingScreen userId={user.id} /> : active === 'Applications' ? <ApplicationsScreen userId={user.id} /> : active === 'Applicants' && canManageApplicants ? <ApplicantManagement userId={user.id} /> : active === 'Analytics' ? <AnalyticsScreen userId={user.id} /> : active === 'Settings' ? <SettingsScreen userId={user.id} email={user.email} /> : <>
           <div className="welcome-row">
             <div><div className="eyebrow"><span className="eyebrow-line"/> MONDAY, YOUR WORKSPACE</div><h1>{active === 'Overview' ? 'Good to see you.' : pageTitle}<span className="title-period">.</span></h1><p className="page-subtitle">Your talent and opportunity intelligence, all in one place.</p></div>
             <button className="primary-button" onClick={() => setActive('Opportunities')}><Plus size={17}/> Explore opportunities</button>
