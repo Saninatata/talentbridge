@@ -489,3 +489,25 @@
 .applications-page .application-record-actions{margin-top:11px}
 .applications-page .application-metrics{margin-bottom:15px}
 @media(max-width:600px){.application-view-switch{width:100%}.application-view-switch button{flex:1;justify-content:center;padding:9px 7px;font-size:9px}.applications-page .native-submissions-panel{padding:15px 12px}.applications-page .application-record-top{gap:10px;align-items:flex-start}.applications-page .application-record-top h3{font-size:13px}}
+
+/* Analytics and settings workspaces */
+.analytics-workspace .welcome-row,.settings-workspace .welcome-row{margin-bottom:22px}
+.analytics-panel,.settings-panel{padding:22px;margin-bottom:18px}
+.analytics-panel .panel-heading{margin-bottom:18px}
+.analytics-bars{display:grid;gap:15px;padding:4px 0 8px}
+.analytics-bar-row{display:grid;grid-template-columns:130px minmax(80px,1fr) 28px;align-items:center;gap:14px;font-size:12px;color:#686f67}
+.analytics-bar-row strong{text-align:right;color:#28352c;font-size:12px}
+.analytics-track{height:9px;border-radius:99px;background:#eef0eb;overflow:hidden}
+.analytics-track i{display:block;height:100%;border-radius:99px;background:#7b967c;min-width:0}
+.settings-panel{max-width:860px}
+.settings-section-heading{display:flex;align-items:flex-start;gap:12px;margin-bottom:20px}
+.settings-icon{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:9px;background:#eff2ec;color:#526b54}
+.settings-section-heading h2{font-size:16px;margin:0 0 5px}
+.settings-section-heading p{font-size:12px;color:#858b82;margin:0;line-height:1.55}
+.settings-field{display:grid;gap:7px;margin:14px 0;color:#525a51;font-size:12px;font-weight:600;max-width:600px}
+.settings-field input,.settings-field select{width:100%;min-height:42px;padding:10px 12px;border:1px solid #e4e7e0;border-radius:7px;background:#fff;color:#303830;font:inherit;font-weight:400;outline:none}
+.settings-field input:focus,.settings-field select:focus{border-color:#8da28b;box-shadow:0 0 0 3px rgba(125,151,122,.12)}
+.settings-field input:disabled{background:#f6f7f4;color:#8a9087}
+.settings-actions{display:flex;justify-content:flex-start;margin-top:18px}
+.settings-success{max-width:860px;padding:12px 14px;border:1px solid #dce8da;background:#f3f8f1;border-radius:8px;color:#456744;font-size:13px}
+@media(max-width:600px){.analytics-panel,.settings-panel{padding:16px 13px}.analytics-bar-row{grid-template-columns:95px minmax(50px,1fr) 22px;gap:9px;font-size:11px}.settings-section-heading h2{font-size:15px}}
