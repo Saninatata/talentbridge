@@ -3,9 +3,9 @@ import type { FormEvent } from 'react'
 import { ArrowRight, Eye, EyeOff, LoaderCircle } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
-type AuthScreenProps = { recoveryMode?: boolean; onPasswordUpdated?: () => void }
+type AuthScreenProps = { recoveryMode?: boolean; onPasswordUpdated?: () => void; onBackToLanding?: () => void }
 
-export default function AuthScreen({ recoveryMode = false, onPasswordUpdated }: AuthScreenProps) {
+export default function AuthScreen({ recoveryMode = false, onPasswordUpdated, onBackToLanding }: AuthScreenProps) {
   const [mode, setMode] = useState<'login' | 'signup' | 'reset'>('signup')
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
@@ -70,7 +70,7 @@ export default function AuthScreen({ recoveryMode = false, onPasswordUpdated }: 
 
   return (
     <main className="auth-shell">
-      <section className="auth-card">
+      <section className="auth-card">{onBackToLanding && <button type="button" className="auth-back-home" onClick={onBackToLanding}>← Back to VEYRA</button>}
         <div className="auth-brand"><span className="auth-brand-mark"><svg viewBox="0 0 64 40" aria-hidden="true" focusable="false"><path d="M5 7 C8 3 13 3 17 7 L34 24 C36 26 38 26 40 24 L52 11 C55 8 59 9 61 12 C63 15 62 18 59 21 L45 35 C39 41 31 41 25 35 L5 15 C2 12 2 9 5 7 Z" fill="currentColor"/></svg></span><span><strong>VEYRA</strong><small>WHERE OPPORTUNITY MOVES</small></span></div>
         <div className="auth-intro"><span className="auth-kicker">YOUR NEXT CONNECTION STARTS HERE</span><h1>{title}</h1><p>{description}</p></div>
         {!recoveryMode && <div className="auth-tabs"><button type="button" className={mode === 'signup' ? 'selected' : ''} onClick={() => { setMode('signup'); setError(''); setMessage('') }}>Create account</button><button type="button" className={mode === 'login' ? 'selected' : ''} onClick={() => { setMode('login'); setError(''); setMessage('') }}>Sign in</button></div>}
