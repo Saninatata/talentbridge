@@ -17,7 +17,7 @@ import AnalyticsScreen from './components/AnalyticsScreen'
 import SettingsScreen from './components/SettingsScreen'
 import {
   Activity, ArrowDownRight, ArrowRight, ArrowUpRight, BriefcaseBusiness,
-  Building2, CheckCircle2, ChevronDown, CircleHelp, Command, Compass, FileText,
+  Building2, CheckCircle2, ChevronDown, CircleHelp, Compass, FileText,
   Filter, LayoutDashboard, Menu, MoreHorizontal, Plus, Search, Settings,
   ShieldCheck, Sparkles, Users, X, Zap
 } from 'lucide-react'
@@ -68,7 +68,7 @@ function App() {
     return () => subscription.unsubscribe()
   }, [])
 
-  if (!authReady) return <div className="auth-loading">Loading TalentBridge…</div>
+  if (!authReady) return <div className="auth-loading">Loading VEYRA…</div>
   if (passwordRecovery) return <AuthScreen recoveryMode onPasswordUpdated={() => setPasswordRecovery(false)} />
   if (!user) return <AuthScreen />
   return <Dashboard user={user} onSignOut={() => { void supabase?.auth.signOut() }} />
@@ -187,14 +187,14 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
       {sidebarOpen && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setSidebarOpen(false)} />}
       <aside className={`sidebar ${sidebarOpen ? 'sidebar-open' : ''}`}>
         <div className="brand-lockup">
-          <div className="brand-mark"><Command size={19} strokeWidth={2.4} /></div>
-          <div><strong>talentbridge</strong><span>INTELLIGENCE PLATFORM</span></div>
+          <div className="brand-mark" aria-label="VEYRA"><svg viewBox="0 0 64 40" aria-hidden="true" focusable="false"><path d="M5 7 C8 3 13 3 17 7 L34 24 C36 26 38 26 40 24 L52 11 C55 8 59 9 61 12 C63 15 62 18 59 21 L45 35 C39 41 31 41 25 35 L5 15 C2 12 2 9 5 7 Z" fill="currentColor"/></svg></div>
+          <div><strong>VEYRA</strong><span>OPPORTUNITY NETWORK</span></div>
           <button className="icon-button sidebar-close" onClick={() => setSidebarOpen(false)} aria-label="Close menu"><X size={18}/></button>
         </div>
 
         <div className="workspace-switch">
           <div className="workspace-avatar">TB</div>
-          <div className="workspace-copy"><strong>TalentBridge</strong><span>Workspace</span></div>
+          <div className="workspace-copy"><strong>VEYRA</strong><span>Workspace</span></div>
           <ChevronDown size={15} className="muted-icon"/>
         </div>
 
@@ -216,9 +216,9 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
         </nav>
 
         <div className="sidebar-bottom">
-          <div className="help-card"><div className="help-icon"><CircleHelp size={17}/></div><strong>Need a hand?</strong><p>Explore the platform guide and learn how TalentBridge works.</p><button onClick={() => setActive('Help center')}>Visit help center <ArrowRight size={13}/></button></div>
+          <div className="help-card"><div className="help-icon"><CircleHelp size={17}/></div><strong>Need a hand?</strong><p>Explore the platform guide and learn how VEYRA works.</p><button onClick={() => setActive('Help center')}>Visit help center <ArrowRight size={13}/></button></div>
           <button className="nav-item" onClick={() => setActive('Settings')}><Settings size={18}/><span>Settings</span></button>
-          <div className="user-profile"><div className="profile-avatar">MS</div><div className="profile-copy"><strong>{user.user_metadata?.full_name || user.email || "TalentBridge member"}</strong><span>Signed in</span></div><button className="signout-button" onClick={onSignOut}>Sign out</button></div>
+          <div className="user-profile"><div className="profile-avatar">MS</div><div className="profile-copy"><strong>{user.user_metadata?.full_name || user.email || "VEYRA member"}</strong><span>Signed in</span></div><button className="signout-button" onClick={onSignOut}>Sign out</button></div>
         </div>
       </aside>
 
@@ -260,7 +260,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
                 {opportunitiesLoading && <div className="empty-state">Loading published opportunities…</div>}{opportunitiesError && <div className="opportunity-error">Could not load opportunities: {opportunitiesError}</div>}{!opportunitiesLoading && !opportunitiesError && (showAll ? filtered : filtered.slice(0, 3)).map((item) => <OpportunityCard key={item.id} item={item} userId={user.id}/>)}
                 {!opportunitiesLoading && !opportunitiesError && filtered.length === 0 && <div className="empty-state">No published opportunities yet. New listings will appear here when an organization publishes them.</div>}
               </div>
-              <div className="dataset-note"><ShieldCheck size={14}/> Listings are loaded from TalentBridge. Always verify eligibility and application terms with the provider.</div>
+              <div className="dataset-note"><ShieldCheck size={14}/> Listings are loaded from VEYRA. Always verify eligibility and application terms with the provider.</div>
             </div>
 
             <div className="right-column">
@@ -282,7 +282,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
             <div className="panel activity-panel"><div className="panel-heading compact"><div><div className="section-kicker">WORKSPACE</div><h2>Recent activity</h2></div><button className="icon-button small-icon" aria-label="Activity options"><MoreHorizontal size={19}/></button></div><div className="activity-empty"><div className="activity-empty-icon"><Activity size={19}/></div><div><strong>Your activity will appear here</strong><p>As you add talent and track opportunities, this feed will keep you updated.</p></div></div></div>
             <div className="panel readiness-panel"><div className="panel-heading compact"><div><div className="section-kicker">GET STARTED</div><h2>Workspace readiness</h2></div><span className="readiness-count">1 / 4</span></div><div className="readiness-progress"><span/></div><div className="readiness-item done"><CheckCircle2 size={17}/><span>Create your workspace</span><strong>Done</strong></div><div className="readiness-item"><span className="readiness-circle"/> <span>Connect your data source</span><small>Next</small></div><div className="readiness-item"><span className="readiness-circle"/> <span>Add your first talent profile</span></div><div className="readiness-item"><span className="readiness-circle"/> <span>Review your first match</span></div></div>
           </section>
-          <footer className="footer"><span>© 2026 TalentBridge</span><span>Built for better talent connections.</span><span><span className="footer-dot"/> Demo environment</span></footer>
+          <footer className="footer"><span>© 2026 VEYRA</span><span>Built for better talent connections.</span><span><span className="footer-dot"/> Demo environment</span></footer>
           </>}
         </div>
       </main>
@@ -301,13 +301,13 @@ function HelpCenterScreen({onNavigate}:{onNavigate:(page:string)=>void}) {
     {title:'Discover talent',group:'For organizations',body:'Use Talent pool to explore candidate profiles and skills. Review the information candidates have made visible before requesting an introduction.'},
     {title:'Publish an opportunity',group:'For organizations',body:'Create or manage your organization from Organizations, then add an opportunity with clear requirements, eligibility, location, deadline and application details. Publish it when the listing is ready.'},
     {title:'Review applicants',group:'For organizations',body:'Open Applicants to review submissions for opportunities you own. You can inspect cover letters and available résumé files, then update the review stage. Candidates receive notifications when their application status changes.'},
-    {title:'Introductions and messages',group:'Connections',body:'Send an introduction request with a short, relevant message. Contact details are not automatically shared just because a request is accepted. Use the introduction conversation to communicate within TalentBridge.'},
+    {title:'Introductions and messages',group:'Connections',body:'Send an introduction request with a short, relevant message. Contact details are not automatically shared just because a request is accepted. Use the introduction conversation to communicate within VEYRA.'},
     {title:'Notifications and account settings',group:'Account',body:'Use the bell in the top bar to view updates. Settings lets you update your profile preferences, change your password and request an email change.'},
   ]
   const visible=topics.filter(topic=>(topic.title+' '+topic.group+' '+topic.body).toLowerCase().includes(query.toLowerCase()))
   return <div className="help-center-screen">
     <div className="welcome-row"><div><div className="eyebrow">TALENTBRIDGE SUPPORT</div><h1>Help center<span className="title-period">.</span></h1><p className="page-subtitle">A practical guide to finding opportunities, connecting with talent and managing your workspace.</p></div><button className="outline-button" onClick={()=>onNavigate('Overview')}>Back to overview</button></div>
-    <section className="panel help-center-intro"><div className="section-kicker">START HERE</div><h2>Make the most of TalentBridge</h2><p>TalentBridge helps candidates present their skills and manage applications, while organizations can publish opportunities and review interested candidates.</p><div className="search-field"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search the help guide…"/></div></section>
+    <section className="panel help-center-intro"><div className="section-kicker">START HERE</div><h2>Make the most of VEYRA</h2><p>VEYRA helps candidates present their skills and manage applications, while organizations can publish opportunities and review interested candidates.</p><div className="search-field"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search the help guide…"/></div></section>
     <div className="help-topic-grid">{visible.map(topic=><article className="panel help-topic" key={topic.title}><span className="section-kicker">{topic.group}</span><h3>{topic.title}</h3><p>{topic.body}</p></article>)}</div>
     {visible.length===0&&<div className="empty-state">No guide topics match that search. Try another keyword.</div>}
     <section className="panel help-center-footer"><div><h3>Ready to continue?</h3><p>Go straight to a workspace area.</p></div><div className="help-shortcuts"><button className="outline-button" onClick={()=>onNavigate('Opportunities')}>Browse opportunities <ArrowRight size={14}/></button><button className="outline-button" onClick={()=>onNavigate('Applications')}>My applications <ArrowRight size={14}/></button><button className="outline-button" onClick={()=>onNavigate('Organizations')}>Organizations <ArrowRight size={14}/></button></div></section>
@@ -323,7 +323,7 @@ function OpportunitiesWorkspace({items,loading,error,userId}:{items:Opportunity[
     return (!q||`${item.title} ${item.company} ${item.description} ${item.skills.join(' ')}`.toLowerCase().includes(q))&&(type==='All categories'||item.category.toLowerCase()===type.toLowerCase())
   }),[items,search,type])
   return <div className="page-content opportunities-workspace">
-    <div className="welcome-row"><div><div className="eyebrow">DISCOVER & EXPLORE</div><h1>Opportunities<span className="title-period">.</span></h1><p className="page-subtitle">Browse published roles, projects and programmes from organizations on TalentBridge.</p></div><div className="opportunity-count">{loading?'—':filtered.length} <span>available</span></div></div>
+    <div className="welcome-row"><div><div className="eyebrow">DISCOVER & EXPLORE</div><h1>Opportunities<span className="title-period">.</span></h1><p className="page-subtitle">Browse published roles, projects and programmes from organizations on VEYRA.</p></div><div className="opportunity-count">{loading?'—':filtered.length} <span>available</span></div></div>
     <section className="panel opportunities-directory">
       <div className="directory-toolbar"><div className="search-field"><Search size={16}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search opportunities, skills or organizations…"/></div><label className="select-filter"><Filter size={15}/><select value={type} onChange={e=>setType(e.target.value)}><option>All categories</option><option>job</option><option>internship</option><option>freelance</option><option>contract</option><option>scholarship</option></select></label><label className="directory-sort"><span>Sort</span><select value={sort} onChange={e=>setSort(e.target.value)}><option value="newest">Recently added</option><option value="title">Title A–Z</option></select></label></div>
       {loading?<div className="empty-state">Loading published opportunities…</div>:error?<div className="opportunity-error">Could not load opportunities: {error}</div>:filtered.length===0?<div className="empty-state">No published opportunities match your search. Try another keyword or category.</div>:<div className="opportunity-list">{(sort==='title'?[...filtered].sort((a,b)=>a.title.localeCompare(b.title)):filtered).map(item=><OpportunityCard key={item.id} item={item} userId={userId}/>)}</div>}
