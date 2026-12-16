@@ -196,7 +196,7 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
         </div>
 
         <div className="workspace-switch">
-          <div className="workspace-avatar">TB</div>
+          <div className="workspace-avatar" aria-label="VEYRA emblem"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M5 7 C8 3 13 3 17 7 L34 24 C36 26 38 26 40 24 L52 11 C55 8 59 9 61 12 C63 15 62 18 59 21 L45 35 C39 41 31 41 25 35 L5 15 C2 12 2 9 5 7 Z" fill="currentColor"/></svg></div>
           <div className="workspace-copy"><strong>VEYRA</strong><span>Workspace</span></div>
           <ChevronDown size={15} className="muted-icon"/>
         </div>
