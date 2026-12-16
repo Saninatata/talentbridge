@@ -291,6 +291,29 @@ function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
 }
 
 
+
+function HelpCenterScreen({onNavigate}:{onNavigate:(page:string)=>void}) {
+  const [query,setQuery]=useState('')
+  const topics=[
+    {title:'Set up your profile',group:'Getting started',body:'Open My profile to add your headline, location, bio, skills and portfolio links. Keep your information accurate and include evidence of skills where possible.'},
+    {title:'Find opportunities',group:'For candidates',body:'Open Opportunities to browse published roles, internships, freelance projects, contracts and scholarships. Use search and category filters to narrow the list. Review eligibility, deadlines and provider instructions before applying.'},
+    {title:'Apply and track progress',group:'For candidates',body:'Use Apply on a listing to submit your application. You can add a cover letter and, where requested, a PDF résumé. Open Applications to review submissions, see employer updates and withdraw an application when that option is available.'},
+    {title:'Discover talent',group:'For organizations',body:'Use Talent pool to explore candidate profiles and skills. Review the information candidates have made visible before requesting an introduction.'},
+    {title:'Publish an opportunity',group:'For organizations',body:'Create or manage your organization from Organizations, then add an opportunity with clear requirements, eligibility, location, deadline and application details. Publish it when the listing is ready.'},
+    {title:'Review applicants',group:'For organizations',body:'Open Applicants to review submissions for opportunities you own. You can inspect cover letters and available résumé files, then update the review stage. Candidates receive notifications when their application status changes.'},
+    {title:'Introductions and messages',group:'Connections',body:'Send an introduction request with a short, relevant message. Contact details are not automatically shared just because a request is accepted. Use the introduction conversation to communicate within TalentBridge.'},
+    {title:'Notifications and account settings',group:'Account',body:'Use the bell in the top bar to view updates. Settings lets you update your profile preferences, change your password and request an email change.'},
+  ]
+  const visible=topics.filter(topic=>(topic.title+' '+topic.group+' '+topic.body).toLowerCase().includes(query.toLowerCase()))
+  return <div className="help-center-screen">
+    <div className="welcome-row"><div><div className="eyebrow">TALENTBRIDGE SUPPORT</div><h1>Help center<span className="title-period">.</span></h1><p className="page-subtitle">A practical guide to finding opportunities, connecting with talent and managing your workspace.</p></div><button className="outline-button" onClick={()=>onNavigate('Overview')}>Back to overview</button></div>
+    <section className="panel help-center-intro"><div className="section-kicker">START HERE</div><h2>Make the most of TalentBridge</h2><p>TalentBridge helps candidates present their skills and manage applications, while organizations can publish opportunities and review interested candidates.</p><div className="search-field"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search the help guide…"/></div></section>
+    <div className="help-topic-grid">{visible.map(topic=><article className="panel help-topic" key={topic.title}><span className="section-kicker">{topic.group}</span><h3>{topic.title}</h3><p>{topic.body}</p></article>)}</div>
+    {visible.length===0&&<div className="empty-state">No guide topics match that search. Try another keyword.</div>}
+    <section className="panel help-center-footer"><div><h3>Ready to continue?</h3><p>Go straight to a workspace area.</p></div><div className="help-shortcuts"><button className="outline-button" onClick={()=>onNavigate('Opportunities')}>Browse opportunities <ArrowRight size={14}/></button><button className="outline-button" onClick={()=>onNavigate('Applications')}>My applications <ArrowRight size={14}/></button><button className="outline-button" onClick={()=>onNavigate('Organizations')}>Organizations <ArrowRight size={14}/></button></div></section>
+  </div>
+}
+
 function OpportunitiesWorkspace({items,loading,error,userId}:{items:Opportunity[];loading:boolean;error:string;userId:string}) {
   const [search,setSearch]=useState('')
   const [type,setType]=useState('All categories')
