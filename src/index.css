@@ -566,3 +566,57 @@
 .auth-back-home{border:0;background:none;color:#77776f;font-size:11px;padding:0;margin-bottom:24px}
 @media(max-width:900px){.veyra-nav{padding:0 5%}.veyra-nav nav{gap:16px}.veyra-hero{padding:70px 7%;grid-template-columns:1fr 1fr}.veyra-hero h1{letter-spacing:-3px}.veyra-feature-grid article{padding:45px 9%}}
 @media(max-width:680px){.veyra-nav{height:70px}.veyra-nav nav{display:none}.veyra-nav-actions{gap:10px}.veyra-nav-actions .veyra-nav-cta{padding:11px 12px}.veyra-hero{display:flex;flex-direction:column;align-items:flex-start;padding:66px 7% 65px;min-height:auto}.veyra-hero h1{font-size:58px;letter-spacing:-3.5px}.veyra-hero-art{width:100%;height:300px;margin-top:25px}.veyra-art-object{max-width:360px}.veyra-proof{gap:10px;margin-top:30px}.veyra-hero-index{bottom:18px;left:7%}.veyra-statement{padding:75px 7%}.veyra-feature-grid{grid-template-columns:1fr}.veyra-feature-grid article{min-height:0;padding:42px 8%}.veyra-feature-grid p{min-height:0}.veyra-footer{padding:25px 7%;gap:12px;flex-wrap:wrap}.veyra-footer>span{font-size:7px}}
+
+/* VEYRA workspace refinement */
+:root{--veyra-ink:#0B0B0B;--veyra-ivory:#F4F2ED;--veyra-stone:#A7A7A2;--veyra-sage:#777B70}
+.app-shell{background:#F4F2ED;color:#171714}
+.sidebar{background:#0B0B0B;color:#F4F2ED;border-right:1px solid #252522}
+.brand-lockup{border-bottom:1px solid rgba(244,242,237,.12)}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center;background:#F4F2ED!important;color:#0B0B0B!important;border-radius:9px}
+.brand-mark svg{width:25px;height:17px}
+.brand-lockup strong{font-family:'Manrope',sans-serif;font-size:16px;letter-spacing:2.5px}
+.brand-lockup span{font-size:8px;letter-spacing:1.5px;color:#aaa99f}
+.workspace-switch{background:#191917;border:1px solid #30302c;border-radius:10px}
+.workspace-avatar{width:32px;height:32px;border-radius:8px;background:#F4F2ED!important;color:#0B0B0B!important;display:grid;place-items:center}
+.workspace-avatar svg{width:22px;height:14px}
+.workspace-copy strong{letter-spacing:1.5px}
+.nav-label{color:#85847c;letter-spacing:1.8px}
+.nav-item{color:#b8b7ae;border-radius:7px}
+.nav-item:hover{background:#1b1b18;color:#fff}
+.nav-item.active{background:#F4F2ED;color:#0B0B0B;font-weight:600}
+.nav-new{background:#777B70;color:#fff;border-radius:4px}
+.help-card{background:#191917;border:1px solid #30302c;border-radius:10px}
+.help-card p{color:#aaa99f}
+.help-card button{color:#F4F2ED}
+.user-profile{border-top:1px solid rgba(244,242,237,.12)}
+.profile-avatar,.top-avatar{background:#d9d7ce;color:#171714}
+.main-area{background:#F4F2ED}
+.topbar{background:rgba(244,242,237,.92);border-bottom:1px solid #e3e1d9;backdrop-filter:blur(12px)}
+.breadcrumbs span,.crumb-slash{color:#9a9991}
+.breadcrumbs strong{color:#171714}
+.system-status{color:#77776f}
+.status-dot{background:#777B70}
+.page-content{max-width:1500px}
+.welcome-row h1{font-family:'Manrope',sans-serif;letter-spacing:-1.8px;color:#111}
+.welcome-row .page-subtitle{color:#77776f}
+.eyebrow{color:#77776f;letter-spacing:1.8px}
+.eyebrow-line{background:#777B70}
+.primary-button{background:#0B0B0B;color:#F4F2ED;border:1px solid #0B0B0B}
+.primary-button:hover{background:#333}
+.panel,.metric-card,.insight-card{background:#FBFAF7;border:1px solid #e5e3dc;box-shadow:0 8px 30px rgba(20,20,16,.025);border-radius:12px}
+.panel-heading h2,.match-panel h3{font-family:'Manrope',sans-serif;letter-spacing:-.5px}
+.section-kicker{color:#777B70;letter-spacing:1.8px}
+.text-button,.outline-button{color:#171714}
+.outline-button{border-color:#c9c7be}
+.search-field,.select-filter{background:#F4F2ED;border:1px solid #e1dfd7}
+.search-field input,.select-filter select{color:#171714}
+.opportunity-card,.opportunity-item{border-color:#e5e3dc}
+.dataset-note{color:#85847c}
+.match-ring{border-color:#d8d6cd}
+.match-ring:before{border-color:#777B70}
+.skill-track{background:#e4e2da}
+.skill-track b{background:#777B70}
+.notice-banner{background:#eeece5;border:1px solid #dedbd1;color:#5f6058}
+.insight-card{background:#eeece5}
+.auth-loading{background:#F4F2ED;color:#0B0B0B}
+@media(max-width:760px){.sidebar{box-shadow:12px 0 40px rgba(0,0,0,.18)}.topbar{background:#F4F2ED}.page-content{padding-left:18px;padding-right:18px}}
