@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import type { User } from '@supabase/supabase-js'
 import { supabase } from './lib/supabase'
 import AuthScreen from './components/AuthScreen'
+import LandingPage from './components/LandingPage'
 import ProfileScreen from './components/ProfileScreen'
 import OrganizationWorkspace from './components/OrganizationWorkspace'
 import MatchingScreen from './components/MatchingScreen'
@@ -53,6 +54,7 @@ function App() {
   const [user, setUser] = useState<User | null>(null)
   const [authReady, setAuthReady] = useState(false)
   const [passwordRecovery, setPasswordRecovery] = useState(false)
+  const [showAuth, setShowAuth] = useState(false)
 
   useEffect(() => {
     if (!supabase) { setAuthReady(true); return }
@@ -70,7 +72,8 @@ function App() {
 
   if (!authReady) return <div className="auth-loading">Loading VEYRA…</div>
   if (passwordRecovery) return <AuthScreen recoveryMode onPasswordUpdated={() => setPasswordRecovery(false)} />
-  if (!user) return <AuthScreen />
+  if (!user && !showAuth) return <LandingPage onGetStarted={() => setShowAuth(true)} onSignIn={() => setShowAuth(true)} />
+  if (!user) return <AuthScreen onBackToLanding={() => setShowAuth(false)} />
   return <Dashboard user={user} onSignOut={() => { void supabase?.auth.signOut() }} />
 }
 
