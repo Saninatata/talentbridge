@@ -541,3 +541,6 @@
 .help-center-footer p{margin:0;color:var(--muted,#737373);font-size:14px}
 .help-shortcuts{display:flex;flex-wrap:wrap;gap:9px}
 @media(max-width:760px){.help-topic-grid{grid-template-columns:1fr}.help-center-footer{align-items:flex-start;flex-direction:column}}
+
+/* VEYRA identity layer */
+.brand-mark{background:#0B0B0B;color:#F4F2ED;border-radius:10px}.brand-mark svg,.auth-brand-mark svg{display:block;width:25px;height:19px}.brand-lockup strong,.auth-brand strong{letter-spacing:2px!important;font-weight:700!important}.workspace-avatar{background:#0B0B0B;color:#F4F2ED}.auth-brand-mark{background:#0B0B0B;color:#F4F2ED;border-radius:10px}.auth-brand strong{font-size:17px!important}.auth-brand small{letter-spacing:1.2px!important}
